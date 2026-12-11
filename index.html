@@ -1,16 +1,20 @@
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="ur" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Islamic Library | SR7 LIBRARY</title>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Islamic Library | اسلامی لائبریری</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=EB+Garamond:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        @font-face {
+            font-family: 'Jameel Noori Nastaleeq';
+            src: local('Jameel Noori Nastaleeq'), local('JameelNooriNastaleeq');
+            font-display: swap;
+        }
         :root {
             --teal-deep: #04221e;
             --teal-main: #09453e;
             --teal-mid: #0f6258;
-            --teal-accent: #168073;
             --gold: #d4af37;
             --gold-bright: #f4d47c;
             --gold-soft: #fbf4df;
@@ -19,19 +23,31 @@
             --text: #12211f;
             --muted: #526865;
             --border: #d8e4e1;
+
+            /* Dedicated Language Fonts */
+            --font-ur: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+            --font-en: 'EB Garamond', 'Garamond', Georgia, serif;
+            --font-ar: 'Amiri', serif;
+            --font-hi: 'Noto Serif Devanagari', serif;
         }
         * { box-sizing: border-box; }
         body {
-            font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+            font-family: var(--font-ur);
             background-color: var(--bg);
             color: var(--text);
             margin: 0;
             padding: 0;
-            line-height: 1.75;
+            line-height: 2.1;
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Modern Sticky Top Navbar */
+        /* Language Specific Classes */
+        .lang-ur { font-family: var(--font-ur); direction: rtl; text-align: right; line-height: 2.35; }
+        .lang-ar { font-family: var(--font-ar); direction: rtl; text-align: right; line-height: 2.15; }
+        .lang-hi { font-family: var(--font-hi); direction: ltr; text-align: left; line-height: 1.85; }
+        .lang-en { font-family: var(--font-en); direction: ltr; text-align: left; line-height: 1.8; font-size: 1.15em; }
+
+        /* Sticky Top Navbar */
         .navbar {
             background: rgba(4, 34, 30, 0.96);
             backdrop-filter: blur(10px);
@@ -50,6 +66,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 12px;
+            direction: ltr;
         }
         .brand {
             display: flex;
@@ -70,25 +87,26 @@
             justify-content: center;
             box-shadow: 0 4px 12px rgba(212, 175, 55, 0.28);
             flex-shrink: 0;
-            font-weight: 800;
+            font-family: var(--font-en);
+            font-weight: 700;
             color: var(--gold-bright);
-            font-size: 1rem;
+            font-size: 1.15rem;
         }
         .brand-text h1 {
             margin: 0;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 1.25rem;
-            font-weight: 800;
+            font-family: var(--font-en);
+            font-size: 1.32rem;
+            font-weight: 700;
             color: #fff;
-            line-height: 1.2;
-            letter-spacing: 0.2px;
+            line-height: 1.15;
+            letter-spacing: 0.6px;
         }
         .brand-text span {
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             color: var(--gold-bright);
             display: block;
-            font-family: 'Noto Nastaliq Urdu', 'Noto Sans Devanagari', serif;
-            line-height: 1.55;
+            font-family: var(--font-ur);
+            line-height: 1.6;
         }
         .corner-actions {
             display: flex;
@@ -99,9 +117,9 @@
             background: rgba(255,255,255,0.1);
             color: #fff;
             border: 1.5px solid var(--gold);
-            padding: 7px 12px;
+            padding: 6px 12px;
             border-radius: 9px;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             font-weight: 600;
             cursor: pointer;
             outline: none;
@@ -115,7 +133,7 @@
             border-radius: 9px;
             font-family: 'Plus Jakarta Sans', sans-serif;
             font-weight: 700;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             cursor: pointer;
             white-space: nowrap;
             box-shadow: 0 3px 10px rgba(0,0,0,0.2);
@@ -127,57 +145,46 @@
         .hero {
             background: linear-gradient(135deg, var(--teal-deep) 0%, var(--teal-main) 50%, var(--teal-mid) 100%);
             color: #fff;
-            padding: 38px 16px 44px;
+            padding: 36px 16px 44px;
             text-align: center;
             border-bottom: 3px solid var(--gold);
             position: relative;
             overflow: hidden;
-        }
-        .hero::before {
-            content: "";
-            position: absolute;
-            top: -60px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 520px;
-            height: 220px;
-            background: radial-gradient(circle, rgba(212,175,55,0.18) 0%, transparent 70%);
-            pointer-events: none;
         }
         .hero-pill {
             display: inline-block;
             background: rgba(212, 175, 55, 0.15);
             border: 1px solid rgba(244, 212, 124, 0.5);
             color: var(--gold-bright);
-            font-size: 0.8rem;
+            font-family: var(--font-en);
+            font-size: 0.85rem;
             font-weight: 700;
-            padding: 5px 16px;
+            padding: 4px 16px;
             border-radius: 50px;
-            margin-bottom: 12px;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 0.8px;
         }
         .hero-title {
             margin: 0 0 8px;
-            font-size: 1.75rem;
-            font-weight: 800;
+            font-size: 1.9rem;
+            font-weight: 700;
             color: #fff;
-            letter-spacing: -0.3px;
         }
         .hero p {
             margin: 0 auto 22px;
-            max-width: 620px;
-            font-size: 1.02rem;
+            max-width: 640px;
+            font-size: 1.08rem;
             color: #e2f2ef;
         }
         .search-wrap { max-width: 560px; margin: 0 auto; position: relative; }
         #search {
             width: 100%;
-            padding: 14px 24px;
+            padding: 12px 24px;
             border-radius: 50px;
             border: 2px solid var(--gold);
             outline: none;
-            font-size: 0.96rem;
+            font-family: inherit;
+            font-size: 1rem;
             background: #ffffff;
             color: var(--text);
             box-shadow: 0 10px 26px rgba(0,0,0,0.22);
@@ -186,10 +193,10 @@
         .container { max-width: 1040px; margin: 28px auto 64px; padding: 0 16px; }
         .breadcrumb {
             background: var(--card);
-            padding: 12px 18px;
+            padding: 10px 18px;
             border-radius: 12px;
             margin-bottom: 24px;
-            font-size: 0.92rem;
+            font-size: 0.98rem;
             border: 1px solid var(--border);
             display: flex;
             flex-wrap: wrap;
@@ -203,7 +210,7 @@
         /* Books Grid */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
             gap: 28px;
             align-items: start;
         }
@@ -211,134 +218,37 @@
             background: var(--card);
             border-radius: 18px;
             overflow: hidden;
-            border: 1.5px solid var(--border);
-            box-shadow: 0 12px 30px rgba(4,34,30,0.08);
+            border: 2px solid var(--gold);
+            box-shadow: 0 12px 30px rgba(4,34,30,0.1);
             cursor: pointer;
             transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .book-card:hover {
             transform: translateY(-7px);
-            border-color: var(--gold);
-            box-shadow: 0 20px 40px rgba(4,34,30,0.16);
+            box-shadow: 0 20px 40px rgba(4,34,30,0.18);
         }
 
-        /* 9:16 Portrait Frame Front Page */
-        .cover-9-16 {
+        /* Exact Frame for User's Front Page Cover Image */
+        .cover-frame-box {
             width: 100%;
-            aspect-ratio: 9 / 16;
-            background:
-                radial-gradient(circle at 25% 20%, rgba(255,255,255,0.05) 0%, transparent 45%),
-                radial-gradient(circle at 80% 75%, rgba(212,175,55,0.08) 0%, transparent 50%),
-                repeating-radial-gradient(circle at 50% 50%, #1c1d1e 0px, #171819 2px, #131415 4px);
-            color: #ffffff;
-            padding: 14px;
+            aspect-ratio: 3 / 4.2;
+            background: #141516;
+            border-bottom: 2.5px solid var(--gold);
             position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            text-align: center;
-            font-family: 'Noto Sans Devanagari', sans-serif;
-            border-bottom: 3px solid var(--gold);
             overflow: hidden;
-        }
-        .ornate-frame-outer {
-            flex: 1;
-            border: 2.5px solid var(--gold);
-            padding: 5px;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-        }
-        .ornate-frame-inner {
-            flex: 1;
-            border: 1.5px solid rgba(244, 212, 124, 0.85);
-            padding: 28px 14px 20px;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            align-items: center;
-            background: radial-gradient(circle at center, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0.35) 100%);
-        }
-        .seerat-pill {
-            position: absolute;
-            top: -14px;
-            right: 10px;
-            background: #161718;
-            border: 1.5px solid var(--gold);
-            border-radius: 20px;
-            padding: 1px 14px;
-            color: var(--gold-bright);
-            font-weight: 700;
-            font-size: 1.05rem;
-            box-shadow: 0 3px 8px rgba(0,0,0,0.6);
-        }
-        .gold-seal {
-            width: 62px;
-            height: 62px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 35% 35%, #fff0b8 0%, #d4af37 45%, #9c7419 85%, #6e4f0c 100%);
-            border: 2.5px dashed #fff3c4;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.75), inset 0 0 8px rgba(110,79,12,0.8);
             display: flex;
             align-items: center;
             justify-content: center;
-            position: absolute;
-            top: -16px;
-            left: -10px;
-            color: #2b1c03;
-            font-family: 'Amiri', serif;
-            font-weight: 700;
-            font-size: 0.9rem;
-            line-height: 1.1;
-            transform: rotate(-8deg);
         }
-        .arabesque-top, .arabesque-bottom {
-            color: var(--gold-bright);
-            font-size: 0.95rem;
-            letter-spacing: 3px;
-            opacity: 0.9;
-        }
-        .cover-main-title {
-            color: var(--gold-bright);
-            font-size: 1.65rem;
-            font-weight: 700;
-            margin: 10px 0 6px;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.85);
-            line-height: 1.3;
-        }
-        .cover-cartouche-label {
-            display: inline-block;
-            border: 1px solid var(--gold);
-            background: rgba(212, 175, 55, 0.12);
-            color: var(--gold-bright);
-            padding: 2px 18px;
-            border-radius: 30px;
-            font-size: 1rem;
-            font-weight: 700;
-            margin: 8px 0 6px;
-        }
-        .cover-author-text {
-            color: #f5f5f5;
-            font-size: 0.92rem;
-            font-weight: 500;
-            line-height: 1.5;
-            margin: 0;
-        }
-        .cover-hijri-date {
-            color: #d4d4d4;
-            font-size: 0.82rem;
-            margin-top: 2px;
-        }
-        .cover-divider {
-            width: 65%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--gold), transparent);
-            margin: 8px auto;
+        .cover-frame-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
         .card-footer-info {
-            padding: 16px 20px;
+            padding: 14px 18px;
             background: #fff;
             display: flex;
             justify-content: space-between;
@@ -349,30 +259,28 @@
             background: var(--gold-soft);
             color: #6b4e07;
             border: 1px solid rgba(212,175,55,0.55);
-            font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
-            font-size: 0.8rem;
+            font-size: 0.88rem;
             font-weight: 700;
-            padding: 4px 12px;
+            padding: 3px 12px;
             border-radius: 8px;
         }
         .open-link {
-            font-family: 'Plus Jakarta Sans', sans-serif;
             color: var(--teal-main);
             font-weight: 700;
-            font-size: 0.92rem;
+            font-size: 0.98rem;
         }
 
         .std-card-body {
             padding: 24px;
             border-top: 5px solid var(--teal-main);
         }
-        .std-card-body h3 { margin: 10px 0 8px; color: var(--teal-main); font-size: 1.25rem; }
-        .std-card-body p { margin: 0 0 14px; font-size: 0.92rem; color: var(--muted); }
+        .std-card-body h3 { margin: 10px 0 8px; color: var(--teal-main); font-size: 1.3rem; }
+        .std-card-body p { margin: 0 0 14px; font-size: 0.96rem; color: var(--muted); }
 
-        /* Option Box */
+        /* Book Option Box */
         .option-box {
             background: var(--card);
-            padding: 36px 20px;
+            padding: 34px 20px;
             border-radius: 18px;
             text-align: center;
             border: 1px solid var(--border);
@@ -383,7 +291,7 @@
             margin: 0 auto 22px;
             border-radius: 14px;
             overflow: hidden;
-            border: 2px solid var(--gold);
+            border: 2.5px solid var(--gold);
             box-shadow: 0 16px 36px rgba(0,0,0,0.26);
         }
         .action-btns {
@@ -394,11 +302,11 @@
             margin-top: 22px;
         }
         .btn {
-            padding: 13px 30px;
+            padding: 11px 28px;
             border-radius: 11px;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: inherit;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 1.05rem;
             cursor: pointer;
             text-decoration: none;
             border: none;
@@ -425,16 +333,16 @@
         .section-head {
             color: var(--teal-main);
             margin: 0 0 18px;
-            font-size: 1.38rem;
+            font-size: 1.45rem;
             font-weight: 700;
         }
         .list-row {
             background: var(--card);
-            padding: 17px 22px;
+            padding: 15px 22px;
             margin-bottom: 11px;
             border-radius: 12px;
             border: 1px solid var(--border);
-            border-left: 5px solid var(--gold);
+            border-right: 5px solid var(--gold);
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -446,16 +354,14 @@
         }
         .list-row:hover {
             background: #e7f3f1;
-            border-left-color: var(--teal-main);
-            transform: translateX(4px);
+            border-right-color: var(--teal-main);
         }
         .topic-count {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.82rem;
+            font-size: 0.88rem;
             font-weight: 700;
             background: #e6f2f0;
             color: var(--teal-main);
-            padding: 5px 12px;
+            padding: 4px 12px;
             border-radius: 20px;
             white-space: nowrap;
         }
@@ -463,7 +369,7 @@
         /* Reader View with Built-in Book Translation Bar */
         .reader-card {
             background: var(--card);
-            padding: 34px 28px;
+            padding: 32px 26px;
             border-radius: 18px;
             border: 1px solid var(--border);
             box-shadow: 0 10px 30px rgba(4,34,30,0.07);
@@ -477,6 +383,7 @@
             padding-bottom: 16px;
             margin-bottom: 22px;
             border-bottom: 2px solid #e6f0ee;
+            direction: ltr;
         }
         .book-translate-bar {
             display: flex;
@@ -499,9 +406,9 @@
             border: 1px solid #c5d8d5;
             background: #ffffff;
             color: var(--teal-deep);
-            padding: 5px 11px;
+            padding: 5px 12px;
             border-radius: 7px;
-            font-size: 0.82rem;
+            font-size: 0.88rem;
             font-weight: 700;
             cursor: pointer;
             transition: 0.2s;
@@ -526,11 +433,10 @@
         .reader-card h2 {
             color: var(--teal-main);
             margin: 0 0 18px;
-            font-size: 1.55rem;
+            font-size: 1.65rem;
         }
         .reader-body {
-            font-size: 1.14rem;
-            line-height: 2.05;
+            font-size: 1.2rem;
             color: #162624;
         }
         .reader-nav {
@@ -542,10 +448,6 @@
             gap: 10px;
         }
 
-        /* RTL Support for Urdu & Arabic */
-        .rtl-ur { direction: rtl; text-align: right; font-family: 'Noto Nastaliq Urdu', serif; line-height: 2.4; }
-        .rtl-ar { direction: rtl; text-align: right; font-family: 'Amiri', serif; line-height: 2.2; }
-
         /* Built-in Converter */
         .converter-panel {
             background: #fff;
@@ -553,70 +455,62 @@
             padding: 28px;
             border: 2px solid var(--gold);
             box-shadow: 0 10px 30px rgba(0,0,0,0.09);
+            direction: ltr;
+            text-align: left;
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
-        .converter-panel h2 { margin-top: 0; color: var(--teal-main); font-family: 'Plus Jakarta Sans', sans-serif; }
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.92rem; }
+        .converter-panel h2 { margin-top: 0; color: var(--teal-main); }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.9rem; }
         .form-group input, .form-group select, .form-group textarea {
             width: 100%;
-            padding: 11px 14px;
+            padding: 10px 14px;
             border: 1px solid #bfd3d0;
             border-radius: 9px;
             font-family: inherit;
             font-size: 0.95rem;
         }
-        .form-group textarea { min-height: 160px; resize: vertical; }
-        .conv-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-        .conv-tab {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            padding: 9px 16px;
-            border-radius: 9px;
-            border: 1px solid var(--border);
-            background: #eef5f4;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .conv-tab.active { background: var(--teal-main); color: #fff; border-color: var(--teal-main); }
+        .form-group textarea { min-height: 130px; resize: vertical; }
         .alert-box {
             background: #e6f4f2;
             border-left: 4px solid var(--teal-main);
             padding: 12px 16px;
             border-radius: 8px;
             margin-bottom: 18px;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
         }
 
         footer {
             text-align: center;
-            padding: 26px;
+            padding: 24px;
             color: #d9ece9;
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             border-top: 3px solid var(--gold);
             background: var(--teal-deep);
         }
         @media (max-width: 560px) {
-            .brand-text h1 { font-size: 1.05rem; }
-            .brand-text span { font-size: 0.72rem; }
-            .hero-title { font-size: 1.4rem; }
+            .brand-text h1 { font-size: 1.08rem; }
+            .brand-text span { font-size: 0.78rem; }
+            .hero-title { font-size: 1.55rem; }
             .reader-card { padding: 22px 16px; }
         }
     </style>
 </head>
-<body>
+<body class="lang-ur">
 
     <nav class="navbar">
         <div class="nav-inner">
             <div class="brand" onclick="goHome()">
-                <div class="logo-badge">SR7</div>
+                <div class="logo-badge">IL</div>
                 <div class="brand-text">
-                    <h1>SR7 LIBRARY</h1>
-                    <span id="nav-sub">Islamic Digital Archive &amp; Books</span>
+                    <h1>ISLAMIC LIBRARY</h1>
+                    <span id="nav-sub">اسلامی کتب خانہ • SR7 Archive</span>
                 </div>
             </div>
             <div class="corner-actions">
                 <select id="lang-select" class="lang-select" onchange="changeUILang(this.value)">
+                    <option value="ur" selected>اردو</option>
                     <option value="hi">हिंदी</option>
-                    <option value="ur">اردو</option>
                     <option value="en">English</option>
                     <option value="ar">العربية</option>
                 </select>
@@ -626,73 +520,72 @@
     </nav>
 
     <section class="hero" id="hero-section">
-        <div class="hero-pill">SR7 LIBRARY • OFFICIAL ARCHIVE</div>
-        <h2 class="hero-title" id="hero-title">इस्लामी किताबों का डिजिटल ख़ज़ाना</h2>
-        <p id="hero-desc">सहीह और मोतबर इस्लामी किताबें, सीरत-उन-नबी ﷺ और तारीख़ आसान ज़बान में पढ़ें या डाउनलोड करें।</p>
+        <div class="hero-pill">ISLAMIC LIBRARY • DIGITAL ARCHIVE</div>
+        <h2 class="hero-title" id="hero-title">اسلامی کتابوں کا ڈیجیٹل خزانہ</h2>
+        <p id="hero-desc">صحیح اور معتبر اسلامی کتابیں، سیرت النبی ﷺ اور تاریخ آسان زبان میں پڑھیں یا ڈاؤن لوڈ کریں۔</p>
         <div class="search-wrap">
-            <input type="text" id="search" placeholder="किताब या मौज़ू (Topic) तलाश करें..." oninput="handleSearch(this.value)">
+            <input type="text" id="search" placeholder="کتاب یا موضوع تلاش کریں..." oninput="handleSearch(this.value)">
         </div>
     </section>
 
     <main class="container">
         <div class="breadcrumb" id="breadcrumb">
-            <span onclick="goHome()">🏠 Home</span>
+            <span onclick="goHome()">🏠 سرورق (Home)</span>
         </div>
         <div id="app"></div>
     </main>
 
     <footer>
-        <strong>SR7 LIBRARY</strong> — Authentic Islamic Knowledge &amp; Digital Archive
+        <strong>ISLAMIC LIBRARY</strong> — Authentic Islamic Knowledge &amp; Digital Archive
     </footer>
 
     <script id="library-data-script">
         const LIBRARY_DATA = [
             {
-                id: "seerat-e-mustafa",
-                category: { hi: "सीरत-उन-नबी ﷺ", ur: "سیرت النبی ﷺ", en: "Seerat-un-Nabi ﷺ", ar: "السيرة النبوية ﷺ" },
-                title: { hi: "सीरत-ए-मुस्तफ़ा ﷺ", ur: "سیرتِ مصطفیٰ ﷺ", en: "Seerat-e-Mustafa ﷺ", ar: "سيرة المصطفى ﷺ" },
-                author: { hi: "अल्लामा अब्दुल मुस्तफ़ा आज़मी رحمۃ اللہ علیہ", ur: "علامہ عبد المصطفیٰ اعظمی رحمۃ اللہ علیہ", en: "Allama Abdul Mustafa Azmi", ar: "العلامة عبد المصطفى الأعظمي" },
-                hijri: "1385 ہجری",
-                isFeaturedSeerat: true,
+                id: "seerat-e-sayyid-al-bashar",
+                category: {
+                    ur: "سیرت",
+                    hi: "सीरत",
+                    en: "Seerat",
+                    ar: "السيرة"
+                },
+                title: {
+                    ur: "سیرتِ سید البشر ﷺ",
+                    hi: "सीरत-ए-सय्यद अलबशर ﷺ",
+                    en: "Seerat-e-Sayyid al-Bashar ﷺ",
+                    ar: "سيرة سيد البشر ﷺ"
+                },
+                author: {
+                    ur: "علامہ امام محب الدین احمد بن عبداللہ حسینی طبری مکی شامی (انتقال 694 ہجری) | ترجمہ: محمد سرفراز بن کامل کریم بھاگلپوری",
+                    hi: "अल्लामा इमाम मुहिब्बुद्दीन अहमद बिन अबदुल्लाह हुसैनी तबरी मक्की शामी (इंतिकाल 694 हिजरी) | तरजुमा: मुहम्मद सरफराज बिन कामिल करीम भागलपुरी",
+                    en: "Allama Imam Muhibbuddin Ahmad bin Abdullah Husaini Tabari Makki Shami (d. 694 AH) | Translated by: Muhammad Sarfaraz bin Kamil Karim Bhagalpuri",
+                    ar: "العلامة الإمام محب الدين أحمد بن عبد الله الحسيني الطبري المكي الشامي (ت ٦٩٤ هـ)"
+                },
+                coverImage: "cover.png",
                 pdfUrl: "#",
                 chapters: [
                     {
                         id: "fasl-1",
                         title: {
-                            hi: "फ़स्ल 1: विलादत-ए-बा-सआदत और बचपन के हालात",
-                            ur: "فصل ۱: ولادتِ با سعادت اور بچپن کے حالات",
-                            en: "Chapter 1: Blessed Birth & Early Childhood",
-                            ar: "الفصل الأول: المولد المبارك والطفولة"
+                            ur: "فصل ۱: ولادتِ با سعادت اور نسبِ مبارک",
+                            hi: "फ़स्ल 1: विलादत-ए-बा-सआदत और नसब-ए-मुबारक",
+                            en: "Chapter 1: Blessed Birth & Noble Lineage",
+                            ar: "الفصل الأول: المولد المبارك والنسب الشريف"
                         },
                         topics: [
                             {
                                 id: "topic-1",
                                 title: {
-                                    hi: "हुज़ूर ﷺ की विलादत-ए-बा-सआदत",
-                                    ur: "حضور ﷺ کی ولادتِ با سعادت",
-                                    en: "The Blessed Birth of Prophet Muhammad ﷺ",
-                                    ar: "المولد النبوي الشريف ﷺ"
+                                    ur: "حضور سید البشر ﷺ کی ولادتِ با سعادت",
+                                    hi: "हुज़ूर सय्यद अलबशर ﷺ की विलादत-ए-बा-सआदत",
+                                    en: "The Blessed Birth of Sayyid al-Bashar ﷺ",
+                                    ar: "المولد النبوي الشريف لسيد البشر ﷺ"
                                 },
                                 content: {
-                                    hi: "रसूलुल्लाह ﷺ की विलादत-ए-बा-सआदत 12 रबी-उल-अव्वल, पीर (सोमवार) के दिन सुबह सादिक़ के वक़्त मक्का मुकर्रमा में हुई। आपकी विलादत के वक़्त पूरी कायनात नूर से रोशन हो गई और बातिल के महल लरज़ उठे।",
-                                    ur: "رسول اللہ ﷺ کی ولادتِ با سعادت ۱۲ ربیع الاول پیر کے دن صبح صادق کے وقت مکہ مکرمہ میں ہوئی۔ آپ کی ولادت کے وقت پوری کائنات نور سے روشن ہو گئی اور باطل کے ایوان لرز اٹھے۔",
-                                    en: "The blessed birth of Prophet Muhammad ﷺ took place on Monday, 12th Rabi-ul-Awwal at dawn in Makkah Mukarramah. At the moment of his birth, the entire universe was illuminated with divine light.",
-                                    ar: "وُلد رسول الله ﷺ في الثاني عشر من ربيع الأول يوم الاثنين عند الفجر في مكة المكرمة، فأشرق الكون بنوره ﷺ."
-                                }
-                            },
-                            {
-                                id: "topic-2",
-                                title: {
-                                    hi: "हज़रत हलीमा सादिया رضي الله عنها की परवरिश",
-                                    ur: "حضرت حلیمہ سعدیہ رضی اللہ عنہا کی پرورش",
-                                    en: "Upbringing by Hazrat Halima Sa'diyah",
-                                    ar: "رضاعته ﷺ عند حليمة السعدية"
-                                },
-                                content: {
-                                    hi: "अरब के रिवाज के मुताबिक़ बचपन में हुज़ूर ﷺ को क़बीला बनी साद की ख़ातून हज़रत हलीमा सादिया رضي الله عنها के सुपुर्द किया गया। आपके क़दम रखते ही उनके घर में ख़ैरो-बरकत की बारिश होने लगी।",
-                                    ur: "عرب کے رواج کے مطابق بچپن میں حضور ﷺ کو قبیلہ بنی سعد کی خاتون حضرت حلیمہ سعدیہ رضی اللہ عنہا کے سپرد کیا گیا۔ آپ کے قدم رکھتے ہی ان کے گھر میں خیر و برکت کی بارش ہونے لگی۔",
-                                    en: "According to Arab tradition, the young Prophet ﷺ was entrusted to Hazrat Halima Sa'diyah of Banu Sa'd. The moment he entered her home, immense blessings poured upon her household.",
-                                    ar: "أُرضع النبي ﷺ في بادية بني سعد عند حليمة السعدية رضي الله عنها، فحلت البركة في بيتها."
+                                    ur: "رسول اللہ ﷺ کی ولادتِ با سعادت ۱۲ ربیع الاول پیر کے دن صبح صادق کے وقت مکہ مکرمہ میں ہوئی۔ آپ کی ولادت کے وقت پوری کائنات نور سے روشن ہو گئی اور باطل کے ایوان لرز اٹھے۔\n\nامام محب الدین طبری رحمۃ اللہ علیہ نے اس کتاب میں حضور اکرم ﷺ کی حیاتِ طیبہ کے نہایت معتبر اور ایمان افروز واقعات جمع فرمائے ہیں۔",
+                                    hi: "रसूलुल्लाह ﷺ की विलादत-ए-बा-सआदत 12 रबी-उल-अव्वल, पीर (सोमवार) के दिन सुबह सादिक़ के वक़्त मक्का मुकर्रमा में हुई। आपकी विलादत के वक़्त पूरी कायनात नूर से रोशन हो गई और बातिल के महल लरज़ उठे।\n\nइमाम मुहिब्बुद्दीन तबरी رحمۃ اللہ علیہ ने इस किताब में हुज़ूर अकरम ﷺ की हयात-ए-तय्यिबा के निहायत मोतबर और ईमान अफ़रोज़ वाक़िआत जमा फ़रमाए हैं।",
+                                    en: "The blessed birth of the Messenger of Allah ﷺ took place on Monday, 12th Rabi-ul-Awwal at dawn in Makkah Mukarramah. At the moment of his birth, the entire universe was illuminated with divine light and the palaces of falsehood trembled.\n\nIn this book, Imam Muhibbuddin al-Tabari (may Allah have mercy on him) compiled the most authentic and faith-inspiring events from the noble life of the Prophet ﷺ.",
+                                    ar: "وُلد رسول الله ﷺ في الثاني عشر من ربيع الأول يوم الاثنين عند الفجر في مكة المكرمة، فأشرق الكون بنوره ﷺ وتزلزلت إيوانات الباطل.\n\nوقد جمع الإمام محب الدين الطبري رحمه الله في هذا الكتاب أصحّ الوقائع وأعطر السير من حياة سيد البشر ﷺ."
                                 }
                             }
                         ]
@@ -703,29 +596,16 @@
     </script>
 
     <script>
-        let uiLang = 'hi';
-        let readerLang = 'hi';
-        let fontSize = 1.14;
+        let uiLang = 'ur';
+        let readerLang = 'ur';
+        let fontSize = 1.22;
         let currentBook = null;
         let currentChapter = null;
         let currentTopicIndex = 0;
 
         const UI_TEXT = {
-            hi: {
-                heroTitle: "इस्लामी किताबों का डिजिटल ख़ज़ाना",
-                heroDesc: "सहीह और मोतबर इस्लामी किताबें, सीरत-उन-नबी ﷺ और तारीख़ आसान ज़बान में पढ़ें या डाउनलोड करें।",
-                searchPh: "किताब या मौज़ू (Topic) तलाश करें...",
-                readBtn: "📖 ऑनलाइन पढ़ें",
-                dlBtn: "⬇️ PDF डाउनलोड करें",
-                chaptersHead: "अध्याय / फ़स्लें (Chapters)",
-                topicsHead: "मज़ामीन (Topics)",
-                openBook: "खोलें →",
-                faslLabel: "फ़स्लें",
-                topicLabel: "मज़ामीन",
-                prev: "← पिछला",
-                next: "अगला →"
-            },
             ur: {
+                homeLabel: "🏠 سرورق (Home)",
                 heroTitle: "اسلامی کتابوں کا ڈیجیٹل خزانہ",
                 heroDesc: "صحیح اور معتبر اسلامی کتابیں، سیرت النبی ﷺ اور تاریخ آسان زبان میں پڑھیں یا ڈاؤن لوڈ کریں۔",
                 searchPh: "کتاب یا موضوع تلاش کریں...",
@@ -739,7 +619,23 @@
                 prev: "→ پچھلا",
                 next: "اگلا ←"
             },
+            hi: {
+                homeLabel: "🏠 होम (Home)",
+                heroTitle: "इस्लामी किताबों का डिजिटल ख़ज़ाना",
+                heroDesc: "सहीह और मोतबर इस्लामी किताबें, सीरत-उन-नबी ﷺ और तारीख़ आसान ज़बान में पढ़ें या डाउनलोड करें।",
+                searchPh: "किताब या मौज़ू (Topic) तलाश करें...",
+                readBtn: "📖 ऑनलाइन पढ़ें",
+                dlBtn: "⬇️ PDF डाउनलोड करें",
+                chaptersHead: "अध्याय / फ़स्लें (Chapters)",
+                topicsHead: "मज़ामीन (Topics)",
+                openBook: "खोलें →",
+                faslLabel: "फ़स्लें",
+                topicLabel: "मज़ामीन",
+                prev: "← पिछला",
+                next: "अगला →"
+            },
             en: {
+                homeLabel: "🏠 Home",
                 heroTitle: "Digital Treasure of Islamic Books",
                 heroDesc: "Read or download authentic Islamic books, Seerat-un-Nabi ﷺ, and history in clear, accessible languages.",
                 searchPh: "Search books or topics...",
@@ -754,6 +650,7 @@
                 next: "Next →"
             },
             ar: {
+                homeLabel: "🏠 الرئيسية",
                 heroTitle: "الكنز الرقمي للكتب الإسلامية",
                 heroDesc: "اقرأ أو حمّل الكتب الإسلامية الموثوقة والسيرة النبوية ﷺ والتاريخ.",
                 searchPh: "ابحث عن كتاب أو موضوع...",
@@ -772,22 +669,25 @@
         function getTxt(obj, lang = uiLang) {
             if (!obj) return "";
             if (typeof obj === 'string') return obj;
-            return obj[lang] || obj.hi || obj.ur || obj.en || obj.ar || "";
+            return obj[lang] || obj.ur || obj.hi || obj.en || obj.ar || "";
         }
 
-        function dirClass(lang) {
-            if (lang === 'ur') return 'rtl-ur';
-            if (lang === 'ar') return 'rtl-ar';
-            return '';
+        function getLangClass(lang) {
+            return 'lang-' + (lang || 'ur');
         }
 
         function changeUILang(lang) {
             uiLang = lang;
             readerLang = lang;
+            document.body.className = getLangClass(lang);
+            document.documentElement.dir = (lang === 'ur' || lang === 'ar') ? 'rtl' : 'ltr';
+            document.documentElement.lang = lang;
+
             const t = UI_TEXT[lang];
             document.getElementById('hero-title').innerText = t.heroTitle;
             document.getElementById('hero-desc').innerText = t.heroDesc;
             document.getElementById('search').placeholder = t.searchPh;
+
             if (!currentBook) goHome();
             else if (currentChapter) openTopic(currentTopicIndex);
             else openBookOptions(currentBook.id);
@@ -801,24 +701,10 @@
             }).join('');
         }
 
-        function renderSeeratCover(book) {
+        function renderCoverBox(book) {
             return `
-                <div class="cover-9-16">
-                    <div class="ornate-frame-outer">
-                        <div class="ornate-frame-inner">
-                            <div class="gold-seal">ﷺ<br>نور</div>
-                            <div class="seerat-pill">${getTxt(book.category)}</div>
-                            <div class="arabesque-top">❖ ═══ ❁ ═══ ❖</div>
-                            <div>
-                                <div class="cover-main-title">${getTxt(book.title)}</div>
-                                <div class="cover-divider"></div>
-                                <div class="cover-cartouche-label">मुसन्निफ़</div>
-                                <p class="cover-author-text">${getTxt(book.author)}</p>
-                                <div class="cover-hijri-date">${book.hijri || ''}</div>
-                            </div>
-                            <div class="arabesque-bottom">❖ ═══ SR7 LIBRARY ═══ ❖</div>
-                        </div>
-                    </div>
+                <div class="cover-frame-box">
+                    <img src="${book.coverImage || 'cover.png'}" alt="${getTxt(book.title)}">
                 </div>
             `;
         }
@@ -827,7 +713,7 @@
             currentBook = null;
             currentChapter = null;
             document.getElementById('hero-section').style.display = 'block';
-            updateBreadcrumb([{ label: '🏠 SR7 Library', action: 'goHome()' }]);
+            updateBreadcrumb([{ label: UI_TEXT[uiLang].homeLabel, action: 'goHome()' }]);
             renderBooks(LIBRARY_DATA);
         }
 
@@ -835,14 +721,14 @@
             const app = document.getElementById('app');
             const t = UI_TEXT[uiLang];
             if (!books.length) {
-                app.innerHTML = `<div class="option-box"><p>कोई किताब नहीं मिली।</p></div>`;
+                app.innerHTML = `<div class="option-box"><p>کوئی کتاب نہیں ملی۔</p></div>`;
                 return;
             }
             app.innerHTML = `<div class="grid">` + books.map(book => {
-                if (book.isFeaturedSeerat) {
+                if (book.coverImage) {
                     return `
                         <div class="book-card" onclick="openBookOptions('${book.id}')">
-                            ${renderSeeratCover(book)}
+                            ${renderCoverBox(book)}
                             <div class="card-footer-info">
                                 <span class="badge">${book.chapters.length} ${t.faslLabel}</span>
                                 <span class="open-link">${t.openBook}</span>
@@ -881,17 +767,17 @@
             document.getElementById('hero-section').style.display = 'none';
             const t = UI_TEXT[uiLang];
             updateBreadcrumb([
-                { label: '🏠 Home', action: 'goHome()' },
+                { label: t.homeLabel, action: 'goHome()' },
                 { label: getTxt(currentBook.title), action: '' }
             ]);
-            const coverHtml = currentBook.isFeaturedSeerat
-                ? `<div class="option-cover-wrap">${renderSeeratCover(currentBook)}</div>` : '';
+            const coverHtml = currentBook.coverImage
+                ? `<div class="option-cover-wrap">${renderCoverBox(currentBook)}</div>` : '';
             document.getElementById('app').innerHTML = `
                 <div class="option-box">
                     ${coverHtml}
                     <span class="badge">${getTxt(currentBook.category)}</span>
                     <h2 style="color:var(--teal-main);margin:10px 0 6px;">${getTxt(currentBook.title)}</h2>
-                    <p style="color:var(--muted);margin:0;">${getTxt(currentBook.author)}</p>
+                    <p style="color:var(--muted);margin:0 auto;max-width:600px;">${getTxt(currentBook.author)}</p>
                     <div class="action-btns">
                         <button class="btn btn-read" onclick="openChapters()">${t.readBtn}</button>
                         <a class="btn btn-dl" href="${currentBook.pdfUrl || '#'}" target="_blank">${t.dlBtn}</a>
@@ -903,14 +789,14 @@
         function openChapters() {
             const t = UI_TEXT[uiLang];
             updateBreadcrumb([
-                { label: '🏠 Home', action: 'goHome()' },
+                { label: t.homeLabel, action: 'goHome()' },
                 { label: getTxt(currentBook.title), action: `openBookOptions('${currentBook.id}')` },
                 { label: t.chaptersHead, action: '' }
             ]);
             document.getElementById('app').innerHTML = `
                 <h3 class="section-head">${t.chaptersHead}</h3>
                 ${currentBook.chapters.map((ch, idx) => `
-                    <div class="list-row ${dirClass(uiLang)}" onclick="openTopics(${idx})">
+                    <div class="list-row ${getLangClass(uiLang)}" onclick="openTopics(${idx})">
                         <span>${getTxt(ch.title)}</span>
                         <span class="topic-count">${ch.topics.length} ${t.topicLabel}</span>
                     </div>
@@ -922,14 +808,14 @@
             currentChapter = currentBook.chapters[chIdx];
             const t = UI_TEXT[uiLang];
             updateBreadcrumb([
-                { label: '🏠 Home', action: 'goHome()' },
+                { label: t.homeLabel, action: 'goHome()' },
                 { label: getTxt(currentBook.title), action: `openBookOptions('${currentBook.id}')` },
                 { label: getTxt(currentChapter.title), action: '' }
             ]);
             document.getElementById('app').innerHTML = `
                 <h3 class="section-head">${getTxt(currentChapter.title)}</h3>
                 ${currentChapter.topics.map((tp, idx) => `
-                    <div class="list-row ${dirClass(uiLang)}" onclick="openTopic(${idx})">
+                    <div class="list-row ${getLangClass(uiLang)}" onclick="openTopic(${idx})">
                         <span>${getTxt(tp.title)}</span>
                         <span class="open-link">${t.openBook}</span>
                     </div>
@@ -942,7 +828,7 @@
             const topic = currentChapter.topics[tpIdx];
             const t = UI_TEXT[uiLang];
             updateBreadcrumb([
-                { label: '🏠 Home', action: 'goHome()' },
+                { label: t.homeLabel, action: 'goHome()' },
                 { label: getTxt(currentBook.title), action: `openBookOptions('${currentBook.id}')` },
                 { label: getTxt(currentChapter.title), action: `openChapters()` },
                 { label: getTxt(topic.title, readerLang), action: '' }
@@ -951,19 +837,19 @@
                 <div class="reader-card">
                     <div class="reader-toolbar">
                         <div class="book-translate-bar">
-                            <span>Language:</span>
-                            <button class="tr-btn ${readerLang==='hi'?'active':''}" onclick="switchReaderLang('hi')">हिंदी</button>
-                            <button class="tr-btn ${readerLang==='ur'?'active':''}" onclick="switchReaderLang('ur')">اردو</button>
-                            <button class="tr-btn ${readerLang==='en'?'active':''}" onclick="switchReaderLang('en')">English</button>
-                            <button class="tr-btn ${readerLang==='ar'?'active':''}" onclick="switchReaderLang('ar')">العربية</button>
+                            <span>ترجمہ / Translate:</span>
+                            <button class="tr-btn ${readerLang==='ur'?'active':''}" style="font-family:var(--font-ur)" onclick="switchReaderLang('ur')">اردو</button>
+                            <button class="tr-btn ${readerLang==='hi'?'active':''}" style="font-family:var(--font-hi)" onclick="switchReaderLang('hi')">हिंदी</button>
+                            <button class="tr-btn ${readerLang==='en'?'active':''}" style="font-family:var(--font-en)" onclick="switchReaderLang('en')">English</button>
+                            <button class="tr-btn ${readerLang==='ar'?'active':''}" style="font-family:var(--font-ar)" onclick="switchReaderLang('ar')">العربية</button>
                         </div>
                         <div class="font-controls">
                             <button onclick="changeFont(-0.1)">A-</button>
                             <button onclick="changeFont(0.1)">A+</button>
                         </div>
                     </div>
-                    <h2 class="${dirClass(readerLang)}">${getTxt(topic.title, readerLang)}</h2>
-                    <div class="reader-body ${dirClass(readerLang)}" id="reader-text" style="font-size:${fontSize}rem;">
+                    <h2 class="${getLangClass(readerLang)}">${getTxt(topic.title, readerLang)}</h2>
+                    <div class="reader-body ${getLangClass(readerLang)}" id="reader-text" style="font-size:${fontSize}rem;">
                         ${getTxt(topic.content, readerLang).replace(/\n/g, '<br><br>')}
                     </div>
                     <div class="reader-nav">
@@ -980,49 +866,79 @@
         }
 
         function changeFont(delta) {
-            fontSize = Math.max(0.9, Math.min(1.8, fontSize + delta));
+            fontSize = Math.max(0.95, Math.min(2.0, fontSize + delta));
             const el = document.getElementById('reader-text');
             if (el) el.style.fontSize = fontSize + 'rem';
         }
 
-        /* Built-in Book & Fasl Converter Tool */
+        /* Built-in Multi-Language Book & Fasl Converter Tool */
         function openConverter() {
             document.getElementById('hero-section').style.display = 'none';
             updateBreadcrumb([
-                { label: '🏠 Home', action: 'goHome()' },
-                { label: '⚙️ Book & Fasl Converter', action: '' }
+                { label: UI_TEXT[uiLang].homeLabel, action: 'goHome()' },
+                { label: '⚙️ Book & Translation Tool', action: '' }
             ]);
             document.getElementById('app').innerHTML = `
                 <div class="converter-panel">
-                    <h2>⚙️ SR7 Library — Book &amp; Fasl Converter</h2>
+                    <h2>⚙️ Islamic Library — Book &amp; Translation Tool</h2>
                     <div class="alert-box">
-                        Nayi kitaab, fasl ya topic add karne ke baad neeche <strong>"Download Updated index.html"</strong> par click karein aur us file ko GitHub par upload kar dein.
+                        Yahan aap <strong>Urdu, Hindi, English, aur Arabic</strong> chaaron zubaanon mein mazmoon (translation) daal kar updated <code>index.html</code> download kar sakte hain.
                     </div>
                     <div class="form-group">
-                        <label>Kitaab Chunein (Select Book):</label>
+                        <label>Select Book:</label>
                         <select id="conv-book">
-                            ${LIBRARY_DATA.map((b, i) => `<option value="${i}">${getTxt(b.title, 'hi')}</option>`).join('')}
-                            <option value="new">+ Nayi Kitaab Banayein (New Book)</option>
+                            ${LIBRARY_DATA.map((b, i) => `<option value="${i}">${getTxt(b.title, 'ur')}</option>`).join('')}
+                            <option value="new">+ Add New Book</option>
                         </select>
                     </div>
-                    <div class="form-group" id="new-book-box" style="display:none;">
-                        <label>Nayi Kitaab ka Naam (Hindi / Urdu / English):</label>
-                        <input type="text" id="nb-title" placeholder="Jaise: Fazail-e-Amaal">
+                    <div id="new-book-box" style="display:none; background:#f7faf9; padding:12px; border-radius:10px; margin-bottom:14px;">
+                        <div class="form-group">
+                            <label>New Book Title (Urdu):</label>
+                            <input type="text" id="nb-title-ur" placeholder="مثلاً: فضائلِ اعمال">
+                        </div>
+                        <div class="form-group">
+                            <label>New Book Title (Hindi / English):</label>
+                            <input type="text" id="nb-title-hi" placeholder="Jaise: Fazail-e-Amaal">
+                        </div>
+                        <div class="form-group">
+                            <label>Cover Image Filename (GitHub mein upload ki gayi file ka naam):</label>
+                            <input type="text" id="nb-cover" placeholder="Jaise: book2.png (ya khali chhodein)">
+                        </div>
                     </div>
                     <div class="form-group">
-                        <label>Fasl / Chapter Title:</label>
-                        <input type="text" id="conv-fasl" placeholder="Jaise: Fasl 2: Hijrat-e-Madina">
+                        <label>Fasl / Chapter Title (Urdu):</label>
+                        <input type="text" id="conv-fasl-ur" placeholder="مثلاً: فصل ۲: ہجرتِ مدینہ">
                     </div>
                     <div class="form-group">
-                        <label>Topic Title:</label>
-                        <input type="text" id="conv-topic" placeholder="Jaise: Safar-e-Hijrat ke Waqiat">
+                        <label>Fasl / Chapter Title (Hindi/English):</label>
+                        <input type="text" id="conv-fasl-hi" placeholder="Jaise: Fasl 2: Hijrat-e-Madina">
                     </div>
                     <div class="form-group">
-                        <label>Mazmoon / Content (Hindi/Urdu/English):</label>
-                        <textarea id="conv-content" placeholder="Yahan poora mazmoon paste karein..."></textarea>
+                        <label>Topic Title (Urdu):</label>
+                        <input type="text" id="conv-topic-ur" placeholder="موضوع کا عنوان">
+                    </div>
+                    <div class="form-group">
+                        <label>Topic Title (Hindi / English):</label>
+                        <input type="text" id="conv-topic-hi" placeholder="Topic Title in Hindi/English">
+                    </div>
+                    <div class="form-group">
+                        <label>Urdu Content (اردو متن):</label>
+                        <textarea id="conv-content-ur" dir="rtl" placeholder="یہاں اردو مضمون لکھیں یا پیسٹ کریں..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Hindi Translation (हिंदी अनुवाद):</label>
+                        <textarea id="conv-content-hi" placeholder="यहाँ हिंदी अनुवाद लिखें..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>English Translation:</label>
+                        <textarea id="conv-content-en" placeholder="Enter English translation here..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Arabic Text (العربية):</label>
+                        <textarea id="conv-content-ar" dir="rtl" placeholder="أدخل النص العربي هنا..."></textarea>
                     </div>
                     <div class="action-btns" style="justify-content:flex-start;">
-                        <button class="btn btn-read" onclick="saveConvertedEntry()">💾 Add &amp; Download Updated index.html</button>
+                        <button class="btn btn-read" onclick="saveConvertedEntry()">💾 Save &amp; Download Updated index.html</button>
                     </div>
                 </div>
             `;
@@ -1033,39 +949,48 @@
 
         function saveConvertedEntry() {
             const bVal = document.getElementById('conv-book').value;
-            const faslTitle = document.getElementById('conv-fasl').value.trim() || "Nayi Fasl";
-            const topicTitle = document.getElementById('conv-topic').value.trim() || "Naya Topic";
-            const content = document.getElementById('conv-content').value.trim();
-            if (!content) return alert("Pehle mazmoon/content likhein!");
+            const faslUr = document.getElementById('conv-fasl-ur').value.trim() || "نئی فصل";
+            const faslHi = document.getElementById('conv-fasl-hi').value.trim() || faslUr;
+            const topicUr = document.getElementById('conv-topic-ur').value.trim() || "نیا موضوع";
+            const topicHi = document.getElementById('conv-topic-hi').value.trim() || topicUr;
+
+            const cUr = document.getElementById('conv-content-ur').value.trim();
+            const cHi = document.getElementById('conv-content-hi').value.trim() || cUr;
+            const cEn = document.getElementById('conv-content-en').value.trim() || cUr;
+            const cAr = document.getElementById('conv-content-ar').value.trim() || cUr;
+
+            if (!cUr && !cHi && !cEn && !cAr) return alert("Kam se kam ek zubaan mein mazmoon zaroor likhein!");
 
             const newTopic = {
                 id: "topic-" + Date.now(),
-                title: { hi: topicTitle, ur: topicTitle, en: topicTitle, ar: topicTitle },
-                content: { hi: content, ur: content, en: content, ar: content }
+                title: { ur: topicUr, hi: topicHi, en: topicHi, ar: topicUr },
+                content: { ur: cUr || cHi, hi: cHi, en: cEn, ar: cAr }
             };
 
             if (bVal === 'new') {
-                const nbTitle = document.getElementById('nb-title').value.trim() || "New Islamic Book";
+                const nbUr = document.getElementById('nb-title-ur').value.trim() || "نئی اسلامی کتاب";
+                const nbHi = document.getElementById('nb-title-hi').value.trim() || nbUr;
+                const nbCov = document.getElementById('nb-cover').value.trim();
                 LIBRARY_DATA.push({
                     id: "book-" + Date.now(),
-                    category: { hi: "इस्लामी किताब", ur: "اسلامی کتاب", en: "Islamic Book", ar: "كتاب إسلامي" },
-                    title: { hi: nbTitle, ur: nbTitle, en: nbTitle, ar: nbTitle },
-                    author: { hi: "SR7 Library Archive", ur: "SR7 Library Archive", en: "SR7 Library Archive", ar: "SR7 Library Archive" },
-                    isFeaturedSeerat: false,
+                    category: { ur: "اسلامی کتاب", hi: "इस्लामी किताब", en: "Islamic Book", ar: "كتاب إسلامي" },
+                    title: { ur: nbUr, hi: nbHi, en: nbHi, ar: nbUr },
+                    author: { ur: "Islamic Library Archive", hi: "Islamic Library Archive", en: "Islamic Library Archive", ar: "Islamic Library Archive" },
+                    coverImage: nbCov || "",
                     pdfUrl: "#",
                     chapters: [{
                         id: "fasl-" + Date.now(),
-                        title: { hi: faslTitle, ur: faslTitle, en: faslTitle, ar: faslTitle },
+                        title: { ur: faslUr, hi: faslHi, en: faslHi, ar: faslUr },
                         topics: [newTopic]
                     }]
                 });
             } else {
                 const book = LIBRARY_DATA[parseInt(bVal)];
-                let ch = book.chapters.find(c => getTxt(c.title, 'hi') === faslTitle);
+                let ch = book.chapters.find(c => getTxt(c.title, 'ur') === faslUr);
                 if (!ch) {
                     ch = {
                         id: "fasl-" + Date.now(),
-                        title: { hi: faslTitle, ur: faslTitle, en: faslTitle, ar: faslTitle },
+                        title: { ur: faslUr, hi: faslHi, en: faslHi, ar: faslUr },
                         topics: []
                     };
                     book.chapters.push(ch);
@@ -1073,7 +998,6 @@
                 ch.topics.push(newTopic);
             }
 
-            // Generate & Download updated index.html
             const dataScript = document.getElementById('library-data-script');
             dataScript.textContent = `\n        const LIBRARY_DATA = ${JSON.stringify(LIBRARY_DATA, null, 4)};\n    `;
             const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
