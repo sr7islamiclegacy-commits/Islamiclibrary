@@ -157,7 +157,7 @@
             border: 1px solid rgba(244, 212, 124, 0.5);
             color: var(--gold-bright);
             font-family: var(--font-en);
-            font-size: 0.85rem;
+            font-size: 0.88rem;
             font-weight: 700;
             padding: 4px 16px;
             border-radius: 50px;
@@ -210,7 +210,7 @@
         /* Books Grid */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 28px;
             align-items: start;
         }
@@ -219,19 +219,19 @@
             border-radius: 18px;
             overflow: hidden;
             border: 2px solid var(--gold);
-            box-shadow: 0 12px 30px rgba(4,34,30,0.1);
+            box-shadow: 0 12px 30px rgba(4,34,30,0.12);
             cursor: pointer;
             transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .book-card:hover {
             transform: translateY(-7px);
-            box-shadow: 0 20px 40px rgba(4,34,30,0.18);
+            box-shadow: 0 20px 40px rgba(4,34,30,0.2);
         }
 
-        /* Exact Frame for User's Front Page Cover Image */
+        /* Exact Frame for Front Page Cover Image (Zero Cropping) */
         .cover-frame-box {
             width: 100%;
-            aspect-ratio: 3 / 4.2;
+            aspect-ratio: 3 / 4.24;
             background: #141516;
             border-bottom: 2.5px solid var(--gold);
             position: relative;
@@ -243,7 +243,7 @@
         .cover-frame-box img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: fill;
             display: block;
         }
 
@@ -520,7 +520,7 @@
     </nav>
 
     <section class="hero" id="hero-section">
-        <div class="hero-pill">ISLAMIC LIBRARY • DIGITAL ARCHIVE</div>
+        <div class="hero-pill">SR7 LIBRARY OFFICIAL Archive</div>
         <h2 class="hero-title" id="hero-title">اسلامی کتابوں کا ڈیجیٹل خزانہ</h2>
         <p id="hero-desc">صحیح اور معتبر اسلامی کتابیں، سیرت النبی ﷺ اور تاریخ آسان زبان میں پڑھیں یا ڈاؤن لوڈ کریں۔</p>
         <div class="search-wrap">
@@ -536,7 +536,7 @@
     </main>
 
     <footer>
-        <strong>ISLAMIC LIBRARY</strong> — Authentic Islamic Knowledge &amp; Digital Archive
+        <strong>ISLAMIC LIBRARY</strong> — SR7 LIBRARY OFFICIAL Archive
     </footer>
 
     <script id="library-data-script">
@@ -704,7 +704,7 @@
         function renderCoverBox(book) {
             return `
                 <div class="cover-frame-box">
-                    <img src="${book.coverImage || 'cover.png'}" alt="${getTxt(book.title)}">
+                    <img src="${book.coverImage || 'cover.png'}" onerror="this.onerror=null;this.src='17891_2.png';" alt="${getTxt(book.title)}">
                 </div>
             `;
         }
