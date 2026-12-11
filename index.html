@@ -70,6 +70,9 @@
             justify-content: center;
             box-shadow: 0 4px 12px rgba(212, 175, 55, 0.28);
             flex-shrink: 0;
+            font-weight: 800;
+            color: var(--gold-bright);
+            font-size: 1rem;
         }
         .brand-text h1 {
             margin: 0;
@@ -120,7 +123,7 @@
         }
         .add-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
 
-        /* Sleek Modern Hero Banner (No Bismillah) */
+        /* Hero Banner */
         .hero {
             background: linear-gradient(135deg, var(--teal-deep) 0%, var(--teal-main) 50%, var(--teal-mid) 100%);
             color: #fff;
@@ -475,7 +478,6 @@
             margin-bottom: 22px;
             border-bottom: 2px solid #e6f0ee;
         }
-        /* In-Book Translation Pill Bar */
         .book-translate-bar {
             display: flex;
             align-items: center;
@@ -593,4 +595,498 @@
             background: var(--teal-deep);
         }
         @media (max-width: 560px) {
-            .brand-te
+            .brand-text h1 { font-size: 1.05rem; }
+            .brand-text span { font-size: 0.72rem; }
+            .hero-title { font-size: 1.4rem; }
+            .reader-card { padding: 22px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-inner">
+            <div class="brand" onclick="goHome()">
+                <div class="logo-badge">SR7</div>
+                <div class="brand-text">
+                    <h1>SR7 LIBRARY</h1>
+                    <span id="nav-sub">Islamic Digital Archive &amp; Books</span>
+                </div>
+            </div>
+            <div class="corner-actions">
+                <select id="lang-select" class="lang-select" onchange="changeUILang(this.value)">
+                    <option value="hi">हिंदी</option>
+                    <option value="ur">اردو</option>
+                    <option value="en">English</option>
+                    <option value="ar">العربية</option>
+                </select>
+                <button class="add-btn" onclick="openConverter()" id="btn-manage">+ Book Tool</button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="hero-section">
+        <div class="hero-pill">SR7 LIBRARY • OFFICIAL ARCHIVE</div>
+        <h2 class="hero-title" id="hero-title">इस्लामी किताबों का डिजिटल ख़ज़ाना</h2>
+        <p id="hero-desc">सहीह और मोतबर इस्लामी किताबें, सीरत-उन-नबी ﷺ और तारीख़ आसान ज़बान में पढ़ें या डाउनलोड करें।</p>
+        <div class="search-wrap">
+            <input type="text" id="search" placeholder="किताब या मौज़ू (Topic) तलाश करें..." oninput="handleSearch(this.value)">
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="breadcrumb" id="breadcrumb">
+            <span onclick="goHome()">🏠 Home</span>
+        </div>
+        <div id="app"></div>
+    </main>
+
+    <footer>
+        <strong>SR7 LIBRARY</strong> — Authentic Islamic Knowledge &amp; Digital Archive
+    </footer>
+
+    <script id="library-data-script">
+        const LIBRARY_DATA = [
+            {
+                id: "seerat-e-mustafa",
+                category: { hi: "सीरत-उन-नबी ﷺ", ur: "سیرت النبی ﷺ", en: "Seerat-un-Nabi ﷺ", ar: "السيرة النبوية ﷺ" },
+                title: { hi: "सीरत-ए-मुस्तफ़ा ﷺ", ur: "سیرتِ مصطفیٰ ﷺ", en: "Seerat-e-Mustafa ﷺ", ar: "سيرة المصطفى ﷺ" },
+                author: { hi: "अल्लामा अब्दुल मुस्तफ़ा आज़मी رحمۃ اللہ علیہ", ur: "علامہ عبد المصطفیٰ اعظمی رحمۃ اللہ علیہ", en: "Allama Abdul Mustafa Azmi", ar: "العلامة عبد المصطفى الأعظمي" },
+                hijri: "1385 ہجری",
+                isFeaturedSeerat: true,
+                pdfUrl: "#",
+                chapters: [
+                    {
+                        id: "fasl-1",
+                        title: {
+                            hi: "फ़स्ल 1: विलादत-ए-बा-सआदत और बचपन के हालात",
+                            ur: "فصل ۱: ولادتِ با سعادت اور بچپن کے حالات",
+                            en: "Chapter 1: Blessed Birth & Early Childhood",
+                            ar: "الفصل الأول: المولد المبارك والطفولة"
+                        },
+                        topics: [
+                            {
+                                id: "topic-1",
+                                title: {
+                                    hi: "हुज़ूर ﷺ की विलादत-ए-बा-सआदत",
+                                    ur: "حضور ﷺ کی ولادتِ با سعادت",
+                                    en: "The Blessed Birth of Prophet Muhammad ﷺ",
+                                    ar: "المولد النبوي الشريف ﷺ"
+                                },
+                                content: {
+                                    hi: "रसूलुल्लाह ﷺ की विलादत-ए-बा-सआदत 12 रबी-उल-अव्वल, पीर (सोमवार) के दिन सुबह सादिक़ के वक़्त मक्का मुकर्रमा में हुई। आपकी विलादत के वक़्त पूरी कायनात नूर से रोशन हो गई और बातिल के महल लरज़ उठे।",
+                                    ur: "رسول اللہ ﷺ کی ولادتِ با سعادت ۱۲ ربیع الاول پیر کے دن صبح صادق کے وقت مکہ مکرمہ میں ہوئی۔ آپ کی ولادت کے وقت پوری کائنات نور سے روشن ہو گئی اور باطل کے ایوان لرز اٹھے۔",
+                                    en: "The blessed birth of Prophet Muhammad ﷺ took place on Monday, 12th Rabi-ul-Awwal at dawn in Makkah Mukarramah. At the moment of his birth, the entire universe was illuminated with divine light.",
+                                    ar: "وُلد رسول الله ﷺ في الثاني عشر من ربيع الأول يوم الاثنين عند الفجر في مكة المكرمة، فأشرق الكون بنوره ﷺ."
+                                }
+                            },
+                            {
+                                id: "topic-2",
+                                title: {
+                                    hi: "हज़रत हलीमा सादिया رضي الله عنها की परवरिश",
+                                    ur: "حضرت حلیمہ سعدیہ رضی اللہ عنہا کی پرورش",
+                                    en: "Upbringing by Hazrat Halima Sa'diyah",
+                                    ar: "رضاعته ﷺ عند حليمة السعدية"
+                                },
+                                content: {
+                                    hi: "अरब के रिवाज के मुताबिक़ बचपन में हुज़ूर ﷺ को क़बीला बनी साद की ख़ातून हज़रत हलीमा सादिया رضي الله عنها के सुपुर्द किया गया। आपके क़दम रखते ही उनके घर में ख़ैरो-बरकत की बारिश होने लगी।",
+                                    ur: "عرب کے رواج کے مطابق بچپن میں حضور ﷺ کو قبیلہ بنی سعد کی خاتون حضرت حلیمہ سعدیہ رضی اللہ عنہا کے سپرد کیا گیا۔ آپ کے قدم رکھتے ہی ان کے گھر میں خیر و برکت کی بارش ہونے لگی۔",
+                                    en: "According to Arab tradition, the young Prophet ﷺ was entrusted to Hazrat Halima Sa'diyah of Banu Sa'd. The moment he entered her home, immense blessings poured upon her household.",
+                                    ar: "أُرضع النبي ﷺ في بادية بني سعد عند حليمة السعدية رضي الله عنها، فحلت البركة في بيتها."
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        ];
+    </script>
+
+    <script>
+        let uiLang = 'hi';
+        let readerLang = 'hi';
+        let fontSize = 1.14;
+        let currentBook = null;
+        let currentChapter = null;
+        let currentTopicIndex = 0;
+
+        const UI_TEXT = {
+            hi: {
+                heroTitle: "इस्लामी किताबों का डिजिटल ख़ज़ाना",
+                heroDesc: "सहीह और मोतबर इस्लामी किताबें, सीरत-उन-नबी ﷺ और तारीख़ आसान ज़बान में पढ़ें या डाउनलोड करें।",
+                searchPh: "किताब या मौज़ू (Topic) तलाश करें...",
+                readBtn: "📖 ऑनलाइन पढ़ें",
+                dlBtn: "⬇️ PDF डाउनलोड करें",
+                chaptersHead: "अध्याय / फ़स्लें (Chapters)",
+                topicsHead: "मज़ामीन (Topics)",
+                openBook: "खोलें →",
+                faslLabel: "फ़स्लें",
+                topicLabel: "मज़ामीन",
+                prev: "← पिछला",
+                next: "अगला →"
+            },
+            ur: {
+                heroTitle: "اسلامی کتابوں کا ڈیجیٹل خزانہ",
+                heroDesc: "صحیح اور معتبر اسلامی کتابیں، سیرت النبی ﷺ اور تاریخ آسان زبان میں پڑھیں یا ڈاؤن لوڈ کریں۔",
+                searchPh: "کتاب یا موضوع تلاش کریں...",
+                readBtn: "📖 آن لائن پڑھیں",
+                dlBtn: "⬇️ PDF ڈاؤن لوڈ کریں",
+                chaptersHead: "ابواب / فصلیں",
+                topicsHead: "مضامین",
+                openBook: "کھولیں ←",
+                faslLabel: "فصلیں",
+                topicLabel: "مضامین",
+                prev: "→ پچھلا",
+                next: "اگلا ←"
+            },
+            en: {
+                heroTitle: "Digital Treasure of Islamic Books",
+                heroDesc: "Read or download authentic Islamic books, Seerat-un-Nabi ﷺ, and history in clear, accessible languages.",
+                searchPh: "Search books or topics...",
+                readBtn: "📖 Read Online",
+                dlBtn: "⬇️ Download PDF",
+                chaptersHead: "Chapters (Fasl)",
+                topicsHead: "Topics",
+                openBook: "Open →",
+                faslLabel: "Chapters",
+                topicLabel: "Topics",
+                prev: "← Previous",
+                next: "Next →"
+            },
+            ar: {
+                heroTitle: "الكنز الرقمي للكتب الإسلامية",
+                heroDesc: "اقرأ أو حمّل الكتب الإسلامية الموثوقة والسيرة النبوية ﷺ والتاريخ.",
+                searchPh: "ابحث عن كتاب أو موضوع...",
+                readBtn: "📖 قراءة مباشرة",
+                dlBtn: "⬇️ تحميل PDF",
+                chaptersHead: "الفصول والأبواب",
+                topicsHead: "المواضيع",
+                openBook: "فتح ←",
+                faslLabel: "فصول",
+                topicLabel: "مواضيع",
+                prev: "→ السابق",
+                next: "التالي ←"
+            }
+        };
+
+        function getTxt(obj, lang = uiLang) {
+            if (!obj) return "";
+            if (typeof obj === 'string') return obj;
+            return obj[lang] || obj.hi || obj.ur || obj.en || obj.ar || "";
+        }
+
+        function dirClass(lang) {
+            if (lang === 'ur') return 'rtl-ur';
+            if (lang === 'ar') return 'rtl-ar';
+            return '';
+        }
+
+        function changeUILang(lang) {
+            uiLang = lang;
+            readerLang = lang;
+            const t = UI_TEXT[lang];
+            document.getElementById('hero-title').innerText = t.heroTitle;
+            document.getElementById('hero-desc').innerText = t.heroDesc;
+            document.getElementById('search').placeholder = t.searchPh;
+            if (!currentBook) goHome();
+            else if (currentChapter) openTopic(currentTopicIndex);
+            else openBookOptions(currentBook.id);
+        }
+
+        function updateBreadcrumb(items) {
+            const bc = document.getElementById('breadcrumb');
+            bc.innerHTML = items.map((item, idx) => {
+                if (idx === items.length - 1) return `<strong>${item.label}</strong>`;
+                return `<span onclick="${item.action}">${item.label}</span> <span>/</span>`;
+            }).join('');
+        }
+
+        function renderSeeratCover(book) {
+            return `
+                <div class="cover-9-16">
+                    <div class="ornate-frame-outer">
+                        <div class="ornate-frame-inner">
+                            <div class="gold-seal">ﷺ<br>نور</div>
+                            <div class="seerat-pill">${getTxt(book.category)}</div>
+                            <div class="arabesque-top">❖ ═══ ❁ ═══ ❖</div>
+                            <div>
+                                <div class="cover-main-title">${getTxt(book.title)}</div>
+                                <div class="cover-divider"></div>
+                                <div class="cover-cartouche-label">मुसन्निफ़</div>
+                                <p class="cover-author-text">${getTxt(book.author)}</p>
+                                <div class="cover-hijri-date">${book.hijri || ''}</div>
+                            </div>
+                            <div class="arabesque-bottom">❖ ═══ SR7 LIBRARY ═══ ❖</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function goHome() {
+            currentBook = null;
+            currentChapter = null;
+            document.getElementById('hero-section').style.display = 'block';
+            updateBreadcrumb([{ label: '🏠 SR7 Library', action: 'goHome()' }]);
+            renderBooks(LIBRARY_DATA);
+        }
+
+        function renderBooks(books) {
+            const app = document.getElementById('app');
+            const t = UI_TEXT[uiLang];
+            if (!books.length) {
+                app.innerHTML = `<div class="option-box"><p>कोई किताब नहीं मिली।</p></div>`;
+                return;
+            }
+            app.innerHTML = `<div class="grid">` + books.map(book => {
+                if (book.isFeaturedSeerat) {
+                    return `
+                        <div class="book-card" onclick="openBookOptions('${book.id}')">
+                            ${renderSeeratCover(book)}
+                            <div class="card-footer-info">
+                                <span class="badge">${book.chapters.length} ${t.faslLabel}</span>
+                                <span class="open-link">${t.openBook}</span>
+                            </div>
+                        </div>
+                    `;
+                }
+                return `
+                    <div class="book-card" onclick="openBookOptions('${book.id}')">
+                        <div class="std-card-body">
+                            <span class="badge">${getTxt(book.category)}</span>
+                            <h3>${getTxt(book.title)}</h3>
+                            <p>${getTxt(book.author)}</p>
+                            <div style="display:flex;justify-content:space-between;align-items:center;">
+                                <span class="topic-count">${book.chapters.length} ${t.faslLabel}</span>
+                                <span class="open-link">${t.openBook}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('') + `</div>`;
+        }
+
+        function handleSearch(q) {
+            q = q.trim().toLowerCase();
+            if (!q) return renderBooks(LIBRARY_DATA);
+            const filtered = LIBRARY_DATA.filter(b =>
+                JSON.stringify(b).toLowerCase().includes(q)
+            );
+            renderBooks(filtered);
+        }
+
+        function openBookOptions(bookId) {
+            currentBook = LIBRARY_DATA.find(b => b.id === bookId);
+            currentChapter = null;
+            document.getElementById('hero-section').style.display = 'none';
+            const t = UI_TEXT[uiLang];
+            updateBreadcrumb([
+                { label: '🏠 Home', action: 'goHome()' },
+                { label: getTxt(currentBook.title), action: '' }
+            ]);
+            const coverHtml = currentBook.isFeaturedSeerat
+                ? `<div class="option-cover-wrap">${renderSeeratCover(currentBook)}</div>` : '';
+            document.getElementById('app').innerHTML = `
+                <div class="option-box">
+                    ${coverHtml}
+                    <span class="badge">${getTxt(currentBook.category)}</span>
+                    <h2 style="color:var(--teal-main);margin:10px 0 6px;">${getTxt(currentBook.title)}</h2>
+                    <p style="color:var(--muted);margin:0;">${getTxt(currentBook.author)}</p>
+                    <div class="action-btns">
+                        <button class="btn btn-read" onclick="openChapters()">${t.readBtn}</button>
+                        <a class="btn btn-dl" href="${currentBook.pdfUrl || '#'}" target="_blank">${t.dlBtn}</a>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openChapters() {
+            const t = UI_TEXT[uiLang];
+            updateBreadcrumb([
+                { label: '🏠 Home', action: 'goHome()' },
+                { label: getTxt(currentBook.title), action: `openBookOptions('${currentBook.id}')` },
+                { label: t.chaptersHead, action: '' }
+            ]);
+            document.getElementById('app').innerHTML = `
+                <h3 class="section-head">${t.chaptersHead}</h3>
+                ${currentBook.chapters.map((ch, idx) => `
+                    <div class="list-row ${dirClass(uiLang)}" onclick="openTopics(${idx})">
+                        <span>${getTxt(ch.title)}</span>
+                        <span class="topic-count">${ch.topics.length} ${t.topicLabel}</span>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        function openTopics(chIdx) {
+            currentChapter = currentBook.chapters[chIdx];
+            const t = UI_TEXT[uiLang];
+            updateBreadcrumb([
+                { label: '🏠 Home', action: 'goHome()' },
+                { label: getTxt(currentBook.title), action: `openBookOptions('${currentBook.id}')` },
+                { label: getTxt(currentChapter.title), action: '' }
+            ]);
+            document.getElementById('app').innerHTML = `
+                <h3 class="section-head">${getTxt(currentChapter.title)}</h3>
+                ${currentChapter.topics.map((tp, idx) => `
+                    <div class="list-row ${dirClass(uiLang)}" onclick="openTopic(${idx})">
+                        <span>${getTxt(tp.title)}</span>
+                        <span class="open-link">${t.openBook}</span>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        function openTopic(tpIdx) {
+            currentTopicIndex = tpIdx;
+            const topic = currentChapter.topics[tpIdx];
+            const t = UI_TEXT[uiLang];
+            updateBreadcrumb([
+                { label: '🏠 Home', action: 'goHome()' },
+                { label: getTxt(currentBook.title), action: `openBookOptions('${currentBook.id}')` },
+                { label: getTxt(currentChapter.title), action: `openChapters()` },
+                { label: getTxt(topic.title, readerLang), action: '' }
+            ]);
+            document.getElementById('app').innerHTML = `
+                <div class="reader-card">
+                    <div class="reader-toolbar">
+                        <div class="book-translate-bar">
+                            <span>Language:</span>
+                            <button class="tr-btn ${readerLang==='hi'?'active':''}" onclick="switchReaderLang('hi')">हिंदी</button>
+                            <button class="tr-btn ${readerLang==='ur'?'active':''}" onclick="switchReaderLang('ur')">اردو</button>
+                            <button class="tr-btn ${readerLang==='en'?'active':''}" onclick="switchReaderLang('en')">English</button>
+                            <button class="tr-btn ${readerLang==='ar'?'active':''}" onclick="switchReaderLang('ar')">العربية</button>
+                        </div>
+                        <div class="font-controls">
+                            <button onclick="changeFont(-0.1)">A-</button>
+                            <button onclick="changeFont(0.1)">A+</button>
+                        </div>
+                    </div>
+                    <h2 class="${dirClass(readerLang)}">${getTxt(topic.title, readerLang)}</h2>
+                    <div class="reader-body ${dirClass(readerLang)}" id="reader-text" style="font-size:${fontSize}rem;">
+                        ${getTxt(topic.content, readerLang).replace(/\n/g, '<br><br>')}
+                    </div>
+                    <div class="reader-nav">
+                        <button class="btn btn-dl" ${tpIdx===0?'disabled style="opacity:0.4"':''} onclick="openTopic(${tpIdx-1})">${t.prev}</button>
+                        <button class="btn btn-read" ${tpIdx===currentChapter.topics.length-1?'disabled style="opacity:0.4"':''} onclick="openTopic(${tpIdx+1})">${t.next}</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function switchReaderLang(lang) {
+            readerLang = lang;
+            openTopic(currentTopicIndex);
+        }
+
+        function changeFont(delta) {
+            fontSize = Math.max(0.9, Math.min(1.8, fontSize + delta));
+            const el = document.getElementById('reader-text');
+            if (el) el.style.fontSize = fontSize + 'rem';
+        }
+
+        /* Built-in Book & Fasl Converter Tool */
+        function openConverter() {
+            document.getElementById('hero-section').style.display = 'none';
+            updateBreadcrumb([
+                { label: '🏠 Home', action: 'goHome()' },
+                { label: '⚙️ Book & Fasl Converter', action: '' }
+            ]);
+            document.getElementById('app').innerHTML = `
+                <div class="converter-panel">
+                    <h2>⚙️ SR7 Library — Book &amp; Fasl Converter</h2>
+                    <div class="alert-box">
+                        Nayi kitaab, fasl ya topic add karne ke baad neeche <strong>"Download Updated index.html"</strong> par click karein aur us file ko GitHub par upload kar dein.
+                    </div>
+                    <div class="form-group">
+                        <label>Kitaab Chunein (Select Book):</label>
+                        <select id="conv-book">
+                            ${LIBRARY_DATA.map((b, i) => `<option value="${i}">${getTxt(b.title, 'hi')}</option>`).join('')}
+                            <option value="new">+ Nayi Kitaab Banayein (New Book)</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="new-book-box" style="display:none;">
+                        <label>Nayi Kitaab ka Naam (Hindi / Urdu / English):</label>
+                        <input type="text" id="nb-title" placeholder="Jaise: Fazail-e-Amaal">
+                    </div>
+                    <div class="form-group">
+                        <label>Fasl / Chapter Title:</label>
+                        <input type="text" id="conv-fasl" placeholder="Jaise: Fasl 2: Hijrat-e-Madina">
+                    </div>
+                    <div class="form-group">
+                        <label>Topic Title:</label>
+                        <input type="text" id="conv-topic" placeholder="Jaise: Safar-e-Hijrat ke Waqiat">
+                    </div>
+                    <div class="form-group">
+                        <label>Mazmoon / Content (Hindi/Urdu/English):</label>
+                        <textarea id="conv-content" placeholder="Yahan poora mazmoon paste karein..."></textarea>
+                    </div>
+                    <div class="action-btns" style="justify-content:flex-start;">
+                        <button class="btn btn-read" onclick="saveConvertedEntry()">💾 Add &amp; Download Updated index.html</button>
+                    </div>
+                </div>
+            `;
+            document.getElementById('conv-book').addEventListener('change', function() {
+                document.getElementById('new-book-box').style.display = this.value === 'new' ? 'block' : 'none';
+            });
+        }
+
+        function saveConvertedEntry() {
+            const bVal = document.getElementById('conv-book').value;
+            const faslTitle = document.getElementById('conv-fasl').value.trim() || "Nayi Fasl";
+            const topicTitle = document.getElementById('conv-topic').value.trim() || "Naya Topic";
+            const content = document.getElementById('conv-content').value.trim();
+            if (!content) return alert("Pehle mazmoon/content likhein!");
+
+            const newTopic = {
+                id: "topic-" + Date.now(),
+                title: { hi: topicTitle, ur: topicTitle, en: topicTitle, ar: topicTitle },
+                content: { hi: content, ur: content, en: content, ar: content }
+            };
+
+            if (bVal === 'new') {
+                const nbTitle = document.getElementById('nb-title').value.trim() || "New Islamic Book";
+                LIBRARY_DATA.push({
+                    id: "book-" + Date.now(),
+                    category: { hi: "इस्लामी किताब", ur: "اسلامی کتاب", en: "Islamic Book", ar: "كتاب إسلامي" },
+                    title: { hi: nbTitle, ur: nbTitle, en: nbTitle, ar: nbTitle },
+                    author: { hi: "SR7 Library Archive", ur: "SR7 Library Archive", en: "SR7 Library Archive", ar: "SR7 Library Archive" },
+                    isFeaturedSeerat: false,
+                    pdfUrl: "#",
+                    chapters: [{
+                        id: "fasl-" + Date.now(),
+                        title: { hi: faslTitle, ur: faslTitle, en: faslTitle, ar: faslTitle },
+                        topics: [newTopic]
+                    }]
+                });
+            } else {
+                const book = LIBRARY_DATA[parseInt(bVal)];
+                let ch = book.chapters.find(c => getTxt(c.title, 'hi') === faslTitle);
+                if (!ch) {
+                    ch = {
+                        id: "fasl-" + Date.now(),
+                        title: { hi: faslTitle, ur: faslTitle, en: faslTitle, ar: faslTitle },
+                        topics: []
+                    };
+                    book.chapters.push(ch);
+                }
+                ch.topics.push(newTopic);
+            }
+
+            // Generate & Download updated index.html
+            const dataScript = document.getElementById('library-data-script');
+            dataScript.textContent = `\n        const LIBRARY_DATA = ${JSON.stringify(LIBRARY_DATA, null, 4)};\n    `;
+            const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "index.html";
+            a.click();
+            alert("Updated index.html download ho gayi hai! Ab ise GitHub par upload kar dein.");
+        }
+
+        // Start App
+        goHome();
+    </script>
+</body>
+</html>
