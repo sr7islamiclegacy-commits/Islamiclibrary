@@ -546,7 +546,7 @@
             font-family: inherit;
             font-size: 0.95rem;
         }
-        .form-group textarea { min-height: 150px; resize: vertical; }
+        .form-group textarea { min-height: 170px; resize: vertical; }
         .alert-box {
             background: #e6f4f2;
             border-left: 4px solid var(--teal-main);
@@ -623,7 +623,7 @@
     </footer>
 
     <script id="library-data-script">
-        const LIBRARY_DATA = [
+        const DEFAULT_LIBRARY_DATA = [
             {
                 id: "seerat-e-sayyid-al-bashar",
                 category: { ur: "سیرت", hi: "सीरत", en: "Seerat", ar: "السيرة" },
@@ -661,8 +661,8 @@
                                     ar: "الفصل (1): نسب النبي الأكرم ﷺ"
                                 },
                                 content: {
-                                    hi: "अबू अल-क़ासिम मुहम्मद, बिन अब्दुल्लाह, बिन अब्दुल मुत्तलिब, बिन हाशिम, बिन अब्द मुनाफ़, बिन कुसय, बिन किलाब, बिन मुर्रा, बिन क़ाब, बिन लुवई, बिन ग़ालिब, बिन फ़िहर, बिन मालिक, बिन नझर, बिन किनाना, बिन ख़ुज़ैमा, बिन मुद्रिका, बिन इलयास, बिन मुजर, बिन निज़ार, बिन मअद, बिन अदनान।\n\nवालिदा का नसब मुबारक: आमिना बिन्त वहब, बिन अब्द मनाफ़, बिन जुहर, बिन किलाब, बिन मुर्रा, बिन काब, बिन लुवई।",
-                                    ur: "ابو القاسم محمد بن عبد اللہ بن عبد المطلب بن ہاشم بن عبد مناف بن قصی بن کلاب بن مرہ بن کعب بن لؤی بن غالب بن فہر بن مالک بن نضر بن کنانہ بن خزیمہ بن مدرکہ بن الیاس بن مضر بن نزار بن معد بن عدنان۔\n\nوالدہ ماجدہ کا نسب مبارک: حضرت آمنہ بنت وہب بن عبد مناف بن زہرہ بن کلاب بن مرہ بن کعب بن لؤی۔",
+                                    hi: "अबू अल-क़ासिम मुहम्मद, बिन अब्दुल्लाह, बिन अब्दुल मुत्तलिब, बिन हाशिम, बिन अब्द मुनाफ़, बिन कुसय, बिन किलाब, बिन मुर्रा, बिन क़ाब, बिन लुवई, बिन ग़ालिब, बिन फ़िहर, बिन मालिक, बिन नझर, बिन किनाना, बिन ख़ुज़ैमा, बिन मुद्रिका, बिन इलयास, बिन मुजर, बिन निज़ार, बिन मअद, बिन अदनान।",
+                                    ur: "ابو القاسم محمد بن عبد اللہ بن عبد المطلب بن ہاشم بن عبد مناف بن قصی بن کلاب بن مرہ بن کعب بن لؤی بن غالب بن فہر بن مالک بن نضر بن کنانہ بن خزیمہ بن مدرکہ بن الیاس بن مضر بن نزار بن معد بن عدنان۔",
                                     en: "Abu al-Qasim Muhammad, son of Abdullah, son of Abdul Muttalib, son of Hashim, son of Abd Manaf, son of Qusayy, son of Kilab, son of Murrah, son of Ka'b, son of Lu'ayy, son of Ghalib, son of Fihr, son of Malik, son of Nadr, son of Kinanah, son of Khuzaymah, son of Mudrikah, son of Ilyas, son of Mudar, son of Nizar, son of Ma'add, son of Adnan.",
                                     ar: "أبو القاسم محمد بن عبد الله بن عبد المطلب بن هاشم بن عبد مناف بن قصي بن كلاب بن مرة بن كعب بن لؤي بن غالب بن فهر بن مالك بن النضر بن كنانة بن خزيمة بن مدركة بن إلياس بن مضر بن نزار بن معد بن عدنان."
                                 }
@@ -672,6 +672,9 @@
                 ]
             }
         ];
+
+        const STORAGE_KEY = "SR7_ISLAMIC_LIBRARY_DATA_V1";
+        let LIBRARY_DATA = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || DEFAULT_LIBRARY_DATA;
     </script>
 
     <script>
@@ -1006,6 +1009,7 @@
             if (el) el.style.fontSize = fontSize + 'rem';
         }
 
+        /* Admin Fasl 1-24 Editor (Direct Save without Auto-Download) */
         function openConverter() {
             if (!isAdminUnlocked) {
                 const entered = prompt("🔒 Admin Password darj karein:");
@@ -1016,37 +1020,44 @@
                 isAdminUnlocked = true;
             }
 
+            let faslOptionsHtml = "";
+            for (let num = 1; num <= 24; num++) {
+                faslOptionsHtml += `<option value="${num}">فصل (${num}) / Fasl (${num})</option>`;
+            }
+
             document.getElementById('hero-section').style.display = 'none';
             updateBreadcrumb([
                 { label: UI_TEXT[uiLang].homeLabel, action: 'goHome()' },
-                { label: '🔓 Admin Auto-Translate Converter', action: '' }
+                { label: '🔓 Admin Fasl 1–24 Editor', action: '' }
             ]);
             document.getElementById('app').innerHTML = `
                 <div class="converter-panel">
-                    <h2>🔓 Admin Converter (1 Language → Auto 4 Languages)</h2>
+                    <h2>🔓 Admin Editor (Fasl 1 se Fasl 24 tak Edit / Add)</h2>
                     <div class="alert-box">
-                        Bas <strong>kisi bhi 1 language</strong> mein likhein—yeh tool khud-ba-khud <strong>Urdu, Hindi, English, aur Arabic</strong> chaaron mein translate karke save kar dega!
+                        Fasl select karein aur <strong>Save Fasl</strong> par click karein—file baar-baar download nahi hogi, seedha save ho jayegi!
                     </div>
                     <div class="form-group">
-                        <label>Select Book (Kitaab Chunein):</label>
+                        <label>Kitaab Chunein (Select Book):</label>
                         <select id="conv-book">
                             ${LIBRARY_DATA.map((b, i) => `<option value="${i}">${getTxt(b.title, 'ur')}</option>`).join('')}
-                            <option value="new">+ Add New Book (Nayi Kitaab)</option>
                         </select>
                     </div>
-                    <div id="new-book-box" style="display:none; background:#f7faf9; padding:12px; border-radius:10px; margin-bottom:14px;">
-                        <div class="form-group">
-                            <label>New Book Title:</label>
-                            <input type="text" id="nb-title" placeholder="Jaise: فضائلِ اعمال ya Fazail-e-Amaal">
-                        </div>
-                        <div class="form-group">
-                            <label>Cover Image Filename (Optional):</label>
-                            <input type="text" id="nb-cover" placeholder="cover2.png">
-                        </div>
+                    <div class="form-group">
+                        <label>Fasl Chunein (Fasl 1 se Fasl 24 tak):</label>
+                        <select id="conv-fasl-num" onchange="loadExistingFaslData()">
+                            ${faslOptionsHtml}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Kya Karna Hai? (Action):</label>
+                        <select id="conv-mode">
+                            <option value="replace">✏️ Is Fasl ko Edit / Replace karein (Purana text hatakar naya lagayein)</option>
+                            <option value="append">➕ Is Fasl ke neeche aur text jodein</option>
+                        </select>
                     </div>
                     <div class="form-group">
                         <label>Input Language:</label>
-                        <select id="conv-src-lang">
+                        <select id="conv-src-lang" onchange="loadExistingFaslData()">
                             <option value="ur">Urdu (اردو)</option>
                             <option value="hi">Hindi (हिंदी)</option>
                             <option value="en">English</option>
@@ -1054,25 +1065,39 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Fasl / Chapter Title (Sirf 1 zubaan mein likhein):</label>
-                        <input type="text" id="conv-fasl" placeholder="مثلاً: فصل (2): ولادتِ با سعادت">
+                        <label>Fasl ka Unwan / Title:</label>
+                        <input type="text" id="conv-fasl-title" placeholder="Fasl ka title likhein...">
                     </div>
                     <div class="form-group">
-                        <label>Topic Title (Sirf 1 zubaan mein likhein):</label>
-                        <input type="text" id="conv-topic" placeholder="موضوع کا عنوان">
-                    </div>
-                    <div class="form-group">
-                        <label>Mazmoon / Content (Sirf 1 zubaan mein paste karein):</label>
-                        <textarea id="conv-content" placeholder="Yahan apna mazmoon likhein ya paste karein..."></textarea>
+                        <label>Fasl ka Poora Mazmoon / Content (Yahan paste karein):</label>
+                        <textarea id="conv-content" placeholder="Yahan Fasl ka poora text paste karein..."></textarea>
                     </div>
                     <div class="action-btns" style="justify-content:flex-start;">
-                        <button class="btn btn-read" id="btn-auto-save" onclick="autoTranslateAndSave()">⚡ Auto-Translate &amp; Download index.html</button>
+                        <button class="btn btn-read" id="btn-auto-save" onclick="autoTranslateAndSave()">💾 Save Fasl (4 Languages)</button>
+                        <button class="btn btn-dl" onclick="downloadFinalHtml()">⬇️ Export Final index.html (For GitHub)</button>
                     </div>
                 </div>
             `;
-            document.getElementById('conv-book').addEventListener('change', function() {
-                document.getElementById('new-book-box').style.display = this.value === 'new' ? 'block' : 'none';
-            });
+            loadExistingFaslData();
+        }
+
+        function loadExistingFaslData() {
+            const bIdx = parseInt(document.getElementById('conv-book').value);
+            const fNum = parseInt(document.getElementById('conv-fasl-num').value);
+            const book = LIBRARY_DATA[bIdx];
+            const faslId = "fasl-" + fNum;
+            const existing = book.chapters.find(c => c.id === faslId);
+            const titleInput = document.getElementById('conv-fasl-title');
+            const contentInput = document.getElementById('conv-content');
+            const srcLang = document.getElementById('conv-src-lang').value;
+
+            if (existing) {
+                titleInput.value = getTxt(existing.title, srcLang);
+                contentInput.value = existing.topics && existing.topics[0] ? getTxt(existing.topics[0].content, srcLang) : "";
+            } else {
+                titleInput.value = `فصل (${fNum})`;
+                contentInput.value = "";
+            }
         }
 
         async function buildMultiLangObj(text, srcLang) {
@@ -1087,72 +1112,71 @@
 
         async function autoTranslateAndSave() {
             const btn = document.getElementById('btn-auto-save');
-            const bVal = document.getElementById('conv-book').value;
+            const bVal = parseInt(document.getElementById('conv-book').value);
+            const fNum = parseInt(document.getElementById('conv-fasl-num').value);
+            const mode = document.getElementById('conv-mode').value;
             const srcLang = document.getElementById('conv-src-lang').value;
-            const faslRaw = document.getElementById('conv-fasl').value.trim() || "Fasl";
-            const topicRaw = document.getElementById('conv-topic').value.trim() || faslRaw;
+            const faslTitleRaw = document.getElementById('conv-fasl-title').value.trim() || `فصل (${fNum})`;
             const contentRaw = document.getElementById('conv-content').value.trim();
 
             if (!contentRaw) return alert("Pehle mazmoon/content zaroor likhein!");
 
             btn.disabled = true;
-            btn.innerText = "⏳ 4 Languages mein Translate ho raha hai...";
+            btn.innerText = "⏳ Save ho raha hai...";
 
             try {
-                const faslObj = await buildMultiLangObj(faslRaw, srcLang);
-                const topicObj = await buildMultiLangObj(topicRaw, srcLang);
+                const faslTitleObj = await buildMultiLangObj(faslTitleRaw, srcLang);
                 const contentObj = await buildMultiLangObj(contentRaw, srcLang);
 
-                const newTopic = {
-                    id: "topic-" + Date.now(),
-                    title: topicObj,
-                    content: contentObj
-                };
+                const book = LIBRARY_DATA[bVal];
+                const faslId = "fasl-" + fNum;
+                let ch = book.chapters.find(c => c.id === faslId);
 
-                if (bVal === 'new') {
-                    const nbRaw = document.getElementById('nb-title').value.trim() || "New Islamic Book";
-                    const nbObj = await buildMultiLangObj(nbRaw, srcLang);
-                    const nbCov = document.getElementById('nb-cover').value.trim();
-                    LIBRARY_DATA.push({
-                        id: "book-" + Date.now(),
-                        category: { ur: "اسلامی کتاب", hi: "इस्लामी किताब", en: "Islamic Book", ar: "كتاب إسلامي" },
-                        title: nbObj,
-                        author: { ur: "SR7 Library Archive", hi: "SR7 Library Archive", en: "SR7 Library Archive", ar: "SR7 Library Archive" },
-                        coverImage: nbCov || "",
-                        pdfUrl: "#",
-                        chapters: [{
-                            id: "fasl-" + Date.now(),
-                            title: faslObj,
-                            topics: [newTopic]
+                if (!ch) {
+                    ch = {
+                        id: faslId,
+                        title: faslTitleObj,
+                        topics: [{
+                            id: "topic-" + fNum + "-1",
+                            title: faslTitleObj,
+                            content: contentObj
                         }]
-                    });
+                    };
+                    book.chapters.push(ch);
+                    book.chapters.sort((a, b) => parseInt(a.id.replace('fasl-', '')) - parseInt(b.id.replace('fasl-', '')));
                 } else {
-                    const book = LIBRARY_DATA[parseInt(bVal)];
-                    let ch = book.chapters.find(c => getTxt(c.title, srcLang) === faslRaw);
-                    if (!ch) {
-                        ch = {
-                            id: "fasl-" + Date.now(),
-                            title: faslObj,
-                            topics: []
-                        };
-                        book.chapters.push(ch);
+                    ch.title = faslTitleObj;
+                    if (mode === 'replace' || !ch.topics.length) {
+                        ch.topics = [{
+                            id: "topic-" + fNum + "-1",
+                            title: faslTitleObj,
+                            content: contentObj
+                        }];
+                    } else {
+                        for (const l of ['ur', 'hi', 'en', 'ar']) {
+                            ch.topics[0].content[l] = (ch.topics[0].content[l] || "") + "\n\n" + contentObj[l];
+                        }
                     }
-                    ch.topics.push(newTopic);
                 }
 
-                const dataScript = document.getElementById('library-data-script');
-                dataScript.textContent = `\n        const LIBRARY_DATA = ${JSON.stringify(LIBRARY_DATA, null, 4)};\n    `;
-                const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-                const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
-                const a = document.createElement("a");
-                a.href = URL.createObjectURL(blob);
-                a.download = "index.html";
-                a.click();
-                alert("✅ Chaaron languages mein translate hokar updated index.html download ho gayi hai!");
+                // Direct save to browser storage without triggering download popup
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(LIBRARY_DATA));
+                alert(`✅ Fasl (${fNum}) save ho gayi hai! Ab aap agli Fasl add kar sakte hain.`);
             } finally {
                 btn.disabled = false;
-                btn.innerText = "⚡ Auto-Translate & Download index.html";
+                btn.innerText = "💾 Save Fasl (4 Languages)";
             }
+        }
+
+        function downloadFinalHtml() {
+            const dataScript = document.getElementById('library-data-script');
+            dataScript.textContent = `\n        const DEFAULT_LIBRARY_DATA = ${JSON.stringify(LIBRARY_DATA, null, 4)};\n        const STORAGE_KEY = "SR7_ISLAMIC_LIBRARY_DATA_V1";\n        let LIBRARY_DATA = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || DEFAULT_LIBRARY_DATA;\n    `;
+            const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "index.html";
+            a.click();
         }
 
         // Start App
