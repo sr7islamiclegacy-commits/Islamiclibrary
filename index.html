@@ -24,7 +24,6 @@
             --muted: #526865;
             --border: #d8e4e1;
 
-            /* Dedicated Language Fonts */
             --font-ur: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
             --font-en: 'EB Garamond', 'Garamond', Georgia, serif;
             --font-ar: 'Amiri', serif;
@@ -41,13 +40,11 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Language Specific Classes */
         .lang-ur { font-family: var(--font-ur); direction: rtl; text-align: right; line-height: 2.35; }
         .lang-ar { font-family: var(--font-ar); direction: rtl; text-align: right; line-height: 2.15; }
         .lang-hi { font-family: var(--font-hi); direction: ltr; text-align: left; line-height: 1.85; }
         .lang-en { font-family: var(--font-en); direction: ltr; text-align: left; line-height: 1.8; font-size: 1.15em; }
 
-        /* Sticky Top Navbar */
         .navbar {
             background: rgba(4, 34, 30, 0.96);
             backdrop-filter: blur(10px);
@@ -152,7 +149,6 @@
         }
         .add-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
 
-        /* Hero Banner */
         .hero {
             background: linear-gradient(135deg, var(--teal-deep) 0%, var(--teal-main) 50%, var(--teal-mid) 100%);
             color: #fff;
@@ -162,14 +158,13 @@
             position: relative;
             overflow: hidden;
         }
-        /* Zoomed Hero Pill */
         .hero-pill {
             display: inline-block;
             background: rgba(212, 175, 55, 0.2);
             border: 1.5px solid var(--gold-bright);
             color: var(--gold-bright);
             font-family: var(--font-en);
-            font-size: 1.22rem;
+            font-size: 1.24rem;
             font-weight: 700;
             padding: 7px 26px;
             border-radius: 50px;
@@ -220,7 +215,6 @@
         .breadcrumb span { cursor: pointer; color: var(--teal-main); font-weight: 700; }
         .breadcrumb span:hover { text-decoration: underline; }
 
-        /* Books Grid */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -241,7 +235,6 @@
             box-shadow: 0 20px 40px rgba(4,34,30,0.2);
         }
 
-        /* Cover Frame Box + Rich Ornate Fallback (Never Black Screen) */
         .cover-frame-box {
             width: 100%;
             aspect-ratio: 3 / 4.24;
@@ -364,7 +357,6 @@
         .std-card-body h3 { margin: 10px 0 8px; color: var(--teal-main); font-size: 1.3rem; }
         .std-card-body p { margin: 0 0 14px; font-size: 0.96rem; color: var(--muted); }
 
-        /* Book Option Box */
         .option-box {
             background: var(--card);
             padding: 34px 20px;
@@ -416,7 +408,6 @@
         }
         .btn-dl:hover { background: #dfeae8; transform: translateY(-2px); }
 
-        /* Chapter & Topic Rows */
         .section-head {
             color: var(--teal-main);
             margin: 0 0 18px;
@@ -453,7 +444,6 @@
             white-space: nowrap;
         }
 
-        /* Reader View with Built-in Book Translation Bar */
         .reader-card {
             background: var(--card);
             padding: 32px 26px;
@@ -535,7 +525,6 @@
             gap: 10px;
         }
 
-        /* Admin Locked Converter Panel */
         .converter-panel {
             background: #fff;
             border-radius: 18px;
@@ -637,12 +626,7 @@
         const LIBRARY_DATA = [
             {
                 id: "seerat-e-sayyid-al-bashar",
-                category: {
-                    ur: "سیرت",
-                    hi: "सीरत",
-                    en: "Seerat",
-                    ar: "السيرة"
-                },
+                category: { ur: "سیرت", hi: "सीरत", en: "Seerat", ar: "السيرة" },
                 title: {
                     ur: "سیرتِ سید البشر ﷺ",
                     hi: "सीरत-ए-सय्यद अलबशर ﷺ",
@@ -662,25 +646,25 @@
                     {
                         id: "fasl-1",
                         title: {
-                            ur: "فصل ۱: ولادتِ با سعادت اور نسبِ مبارک",
-                            hi: "फ़स्ल 1: विलादत-ए-बा-सआदत और नसब-ए-मुबारक",
-                            en: "Chapter 1: Blessed Birth & Noble Lineage",
-                            ar: "الفصل الأول: المولد المبارك والنسب الشريف"
+                            ur: "فصل (1): نبی اکرم ﷺ کا نسب مبارک",
+                            hi: "फसल (1): नबी अकरम ﷺ का नसब मुबारक",
+                            en: "Chapter (1): Noble Lineage of Prophet Muhammad ﷺ",
+                            ar: "الفصل (1): نسب النبي الأكرم ﷺ"
                         },
                         topics: [
                             {
-                                id: "topic-1",
+                                id: "topic-1-1",
                                 title: {
-                                    ur: "حضور سید البشر ﷺ کی ولادتِ با سعادت",
-                                    hi: "हुज़ूर सय्यद अलबशर ﷺ की विलादत-ए-बा-सआदत",
-                                    en: "The Blessed Birth of Sayyid al-Bashar ﷺ",
-                                    ar: "المولد النبوي الشريف لسيد البشر ﷺ"
+                                    ur: "فصل (1): نبی اکرم ﷺ کا نسب مبارک",
+                                    hi: "फसल (1): नबी अकरम ﷺ का नसब मुबारक",
+                                    en: "Chapter (1): Noble Lineage of Prophet Muhammad ﷺ",
+                                    ar: "الفصل (1): نسب النبي الأكرم ﷺ"
                                 },
                                 content: {
-                                    ur: "رسول اللہ ﷺ کی ولادتِ با سعادت ۱۲ ربیع الاول پیر کے دن صبح صادق کے وقت مکہ مکرمہ میں ہوئی۔ آپ کی ولادت کے وقت پوری کائنات نور سے روشن ہو گئی اور باطل کے ایوان لرز اٹھے۔\n\nامام محب الدین طبری رحمۃ اللہ علیہ نے اس کتاب میں حضور اکرم ﷺ کی حیاتِ طیبہ کے نہایت معتبر اور ایمان افروز واقعات جمع فرمائے ہیں۔",
-                                    hi: "रसूलुल्लाह ﷺ की विलादत-ए-बा-सआदत 12 रबी-उल-अव्वल, पीर (सोमवार) के दिन सुबह सादिक़ के वक़्त मक्का मुकर्रमा में हुई। आपकी विलादत के वक़्त पूरी कायनात नूर से रोशन हो गई और बातिल के महल लरज़ उठे।\n\nइमाम मुहिब्बुद्दीन तबरी رحمۃ اللہ علیہ ने इस किताब में हुज़ूर अकरम ﷺ की हयात-ए-तय्यिबा के निहायत मोतबर और ईमान अफ़रोज़ वाक़िआत जमा फ़रमाए हैं।",
-                                    en: "The blessed birth of the Messenger of Allah ﷺ took place on Monday, 12th Rabi-ul-Awwal at dawn in Makkah Mukarramah. At the moment of his birth, the entire universe was illuminated with divine light and the palaces of falsehood trembled.\n\nIn this book, Imam Muhibbuddin al-Tabari (may Allah have mercy on him) compiled the most authentic and faith-inspiring events from the noble life of the Prophet ﷺ.",
-                                    ar: "وُلد رسول الله ﷺ في الثاني عشر من ربيع الأول يوم الاثنين عند الفجر في مكة المكرمة، فأشرق الكون بنوره ﷺ وتزلزلت إيوانات الباطل.\n\nوقد جمع الإمام محب الدين الطبري رحمه الله في هذا الكتاب أصحّ الوقائع وأعطر السير من حياة سيد البشر ﷺ."
+                                    hi: "अबू अल-क़ासिम मुहम्मद, बिन अब्दुल्लाह, बिन अब्दुल मुत्तलिब, बिन हाशिम, बिन अब्द मुनाफ़, बिन कुसय, बिन किलाब, बिन मुर्रा, बिन क़ाब, बिन लुवई, बिन ग़ालिब, बिन फ़िहर, बिन मालिक, बिन नझर, बिन किनाना, बिन ख़ुज़ैमा, बिन मुद्रिका, बिन इलयास, बिन मुजर, बिन निज़ार, बिन मअद, बिन अदनान।\n\nवालिदा का नसब मुबारक: आमिना बिन्त वहब, बिन अब्द मनाफ़, बिन जुहर, बिन किलाब, बिन मुर्रा, बिन काब, बिन लुवई।",
+                                    ur: "ابو القاسم محمد بن عبد اللہ بن عبد المطلب بن ہاشم بن عبد مناف بن قصی بن کلاب بن مرہ بن کعب بن لؤی بن غالب بن فہر بن مالک بن نضر بن کنانہ بن خزیمہ بن مدرکہ بن الیاس بن مضر بن نزار بن معد بن عدنان۔\n\nوالدہ ماجدہ کا نسب مبارک: حضرت آمنہ بنت وہب بن عبد مناف بن زہرہ بن کلاب بن مرہ بن کعب بن لؤی۔",
+                                    en: "Abu al-Qasim Muhammad, son of Abdullah, son of Abdul Muttalib, son of Hashim, son of Abd Manaf, son of Qusayy, son of Kilab, son of Murrah, son of Ka'b, son of Lu'ayy, son of Ghalib, son of Fihr, son of Malik, son of Nadr, son of Kinanah, son of Khuzaymah, son of Mudrikah, son of Ilyas, son of Mudar, son of Nizar, son of Ma'add, son of Adnan.",
+                                    ar: "أبو القاسم محمد بن عبد الله بن عبد المطلب بن هاشم بن عبد مناف بن قصي بن كلاب بن مرة بن كعب بن لؤي بن غالب بن فهر بن مالك بن النضر بن كنانة بن خزيمة بن مدركة بن إلياس بن مضر بن نزار بن معد بن عدنان."
                                 }
                             }
                         ]
@@ -691,7 +675,7 @@
     </script>
 
     <script>
-        const ADMIN_PASS = "SR7@786"; // Admin Password
+        const ADMIN_PASS = "SR7@786";
         let isAdminUnlocked = false;
 
         let uiLang = 'ur';
@@ -922,6 +906,9 @@
 
         function openTopics(chIdx) {
             currentChapter = currentBook.chapters[chIdx];
+            if (currentChapter.topics.length === 1) {
+                return openTopic(0);
+            }
             const t = UI_TEXT[uiLang];
             updateBreadcrumb([
                 { label: t.homeLabel, action: 'goHome()' },
@@ -939,16 +926,48 @@
             `;
         }
 
+        async function translateLiveIfNeeded(text, targetLang) {
+            if (!text) return "";
+            try {
+                const lines = text.split('\n');
+                const chunks = [];
+                let cur = "";
+                for (const l of lines) {
+                    if ((cur + "\n" + l).length > 1100) {
+                        if (cur) chunks.push(cur);
+                        cur = l;
+                    } else {
+                        cur = cur ? (cur + "\n" + l) : l;
+                    }
+                }
+                if (cur) chunks.push(cur);
+
+                const translatedChunks = [];
+                for (const ch of chunks) {
+                    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${targetLang}&dt=t&q=${encodeURIComponent(ch)}`;
+                    const res = await fetch(url);
+                    const data = await res.json();
+                    translatedChunks.push(data[0].map(item => item[0]).join(''));
+                }
+                return translatedChunks.join('\n');
+            } catch (e) {
+                return text;
+            }
+        }
+
         function openTopic(tpIdx) {
             currentTopicIndex = tpIdx;
             const topic = currentChapter.topics[tpIdx];
             const t = UI_TEXT[uiLang];
+            const chIndex = currentBook.chapters.indexOf(currentChapter);
+
             updateBreadcrumb([
                 { label: t.homeLabel, action: 'goHome()' },
                 { label: getTxt(currentBook.title), action: `openBookOptions('${currentBook.id}')` },
-                { label: getTxt(currentChapter.title), action: `openChapters()` },
-                { label: getTxt(topic.title, readerLang), action: '' }
+                { label: getTxt(currentChapter.title, readerLang), action: `openChapters()` }
             ]);
+
+            const rawText = getTxt(topic.content, readerLang);
             document.getElementById('app').innerHTML = `
                 <div class="reader-card">
                     <div class="reader-toolbar">
@@ -966,11 +985,11 @@
                     </div>
                     <h2 class="${getLangClass(readerLang)}">${getTxt(topic.title, readerLang)}</h2>
                     <div class="reader-body ${getLangClass(readerLang)}" id="reader-text" style="font-size:${fontSize}rem;">
-                        ${getTxt(topic.content, readerLang).replace(/\n/g, '<br><br>')}
+                        ${rawText.replace(/\n/g, '<br><br>')}
                     </div>
                     <div class="reader-nav">
-                        <button class="btn btn-dl" ${tpIdx===0?'disabled style="opacity:0.4"':''} onclick="openTopic(${tpIdx-1})">${t.prev}</button>
-                        <button class="btn btn-read" ${tpIdx===currentChapter.topics.length-1?'disabled style="opacity:0.4"':''} onclick="openTopic(${tpIdx+1})">${t.next}</button>
+                        <button class="btn btn-dl" ${chIndex===0?'disabled style="opacity:0.4"':''} onclick="openTopics(${chIndex-1})">${t.prev}</button>
+                        <button class="btn btn-read" ${chIndex===currentBook.chapters.length-1?'disabled style="opacity:0.4"':''} onclick="openTopics(${chIndex+1})">${t.next}</button>
                     </div>
                 </div>
             `;
@@ -987,7 +1006,6 @@
             if (el) el.style.fontSize = fontSize + 'rem';
         }
 
-        /* Admin-Locked Single-Input Auto-Translate Converter */
         function openConverter() {
             if (!isAdminUnlocked) {
                 const entered = prompt("🔒 Admin Password darj karein:");
@@ -1007,7 +1025,7 @@
                 <div class="converter-panel">
                     <h2>🔓 Admin Converter (1 Language → Auto 4 Languages)</h2>
                     <div class="alert-box">
-                        Aapko 4 alag-alag language bharne ki zaroorat nahi hai. Bas <strong>kisi bhi 1 language</strong> mein likhein—yeh tool khud-ba-khud <strong>Urdu, Hindi, English, aur Arabic</strong> chaaron mein translate karke save kar dega!
+                        Bas <strong>kisi bhi 1 language</strong> mein likhein—yeh tool khud-ba-khud <strong>Urdu, Hindi, English, aur Arabic</strong> chaaron mein translate karke save kar dega!
                     </div>
                     <div class="form-group">
                         <label>Select Book (Kitaab Chunein):</label>
@@ -1018,16 +1036,16 @@
                     </div>
                     <div id="new-book-box" style="display:none; background:#f7faf9; padding:12px; border-radius:10px; margin-bottom:14px;">
                         <div class="form-group">
-                            <label>New Book Title (Kisi bhi 1 zubaan mein):</label>
+                            <label>New Book Title:</label>
                             <input type="text" id="nb-title" placeholder="Jaise: فضائلِ اعمال ya Fazail-e-Amaal">
                         </div>
                         <div class="form-group">
-                            <label>Cover Image Filename (Optional, jaise book2.png):</label>
+                            <label>Cover Image Filename (Optional):</label>
                             <input type="text" id="nb-cover" placeholder="cover2.png">
                         </div>
                     </div>
                     <div class="form-group">
-                        <label>Input Language (Aap kis zubaan mein likh rahe hain?):</label>
+                        <label>Input Language:</label>
                         <select id="conv-src-lang">
                             <option value="ur">Urdu (اردو)</option>
                             <option value="hi">Hindi (हिंदी)</option>
@@ -1037,7 +1055,7 @@
                     </div>
                     <div class="form-group">
                         <label>Fasl / Chapter Title (Sirf 1 zubaan mein likhein):</label>
-                        <input type="text" id="conv-fasl" placeholder="مثلاً: فصل ۲: ہجرتِ مدینہ">
+                        <input type="text" id="conv-fasl" placeholder="مثلاً: فصل (2): ولادتِ با سعادت">
                     </div>
                     <div class="form-group">
                         <label>Topic Title (Sirf 1 zubaan mein likhein):</label>
@@ -1057,24 +1075,12 @@
             });
         }
 
-        async function translateText(text, targetLang) {
-            if (!text) return "";
-            try {
-                const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`;
-                const res = await fetch(url);
-                const data = await res.json();
-                return data[0].map(item => item[0]).join('');
-            } catch (e) {
-                return text;
-            }
-        }
-
         async function buildMultiLangObj(text, srcLang) {
             const langs = ['ur', 'hi', 'en', 'ar'];
             const result = {};
             for (const l of langs) {
                 if (l === srcLang) result[l] = text;
-                else result[l] = await translateText(text, l);
+                else result[l] = await translateLiveIfNeeded(text, l);
             }
             return result;
         }
@@ -1084,7 +1090,7 @@
             const bVal = document.getElementById('conv-book').value;
             const srcLang = document.getElementById('conv-src-lang').value;
             const faslRaw = document.getElementById('conv-fasl').value.trim() || "Fasl";
-            const topicRaw = document.getElementById('conv-topic').value.trim() || "Topic";
+            const topicRaw = document.getElementById('conv-topic').value.trim() || faslRaw;
             const contentRaw = document.getElementById('conv-content').value.trim();
 
             if (!contentRaw) return alert("Pehle mazmoon/content zaroor likhein!");
