@@ -645,6 +645,19 @@
                     <div class="reader-body ${getLangClass(readerLang)}" id="reader-text" style="font-size:${fontSize}rem;">${rawText.replace(/\n/g, '<br><br>')}</div>
                     ${navHtml}
                 </div>`;
+
+            // Smart Auto-Detect: agar Hindi script galti se Urdu/English/Arabic mein save hui ho to khud translate karega
+            const bodyEl = document.getElementById('reader-text');
+            const isHindiScript = /[\u0900-\u097F]/.test(rawText);
+            if (bodyEl && readerLang !== 'hi' && isHindiScript) {
+                bodyEl.innerHTML = `<p style="opacity:0.65; text-align:center;">⏳ ترجمہ ہو رہا ہے...</p>`;
+                translateText(rawText, readerLang).then(tr => {
+                    topic.content[readerLang] = tr;
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(LIBRARY_DATA));
+                    const el = document.getElementById('reader-text');
+                    if (el) el.innerHTML = tr.replace(/\n/g, '<br><br>');
+                });
+            }
         }
 
         function copyCurrentFasl() {
@@ -738,11 +751,30 @@
         async function translateText(text, targetLang) {
             if (!text) return "";
             try {
-                const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`;
-                const res = await fetch(url);
-                const data = await res.json();
-                return data[0].map(i => i[0]).join('');
-            } catch { return text; }
+                const lines = text.split('\n');
+                const chunks = [];
+                let cur = "";
+                for (const l of lines) {
+                    if ((cur + "\n" + l).length > 500) {
+                        if (cur) chunks.push(cur);
+                        cur = l;
+                    } else {
+                        cur = cur ? (cur + "\n" + l) : l;
+                    }
+                }
+                if (cur) chunks.push(cur);
+
+                const out = [];
+                for (const ch of chunks) {
+                    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${targetLang}&dt=t&q=${encodeURIComponent(ch)}`;
+                    const res = await fetch(url);
+                    const data = await res.json();
+                    out.push(data[0].map(i => i[0]).join(''));
+                }
+                return out.join('\n');
+            } catch (e) {
+                return text;
+            }
         }
 
         async function buildMultiLangObj(text, srcLang) {
