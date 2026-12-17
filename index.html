@@ -89,6 +89,7 @@
             font-weight: 800;
             color: var(--gold-bright);
             line-height: 1;
+            user-select: none;
         }
         .logo-badge svg { width: 20px; height: 20px; stroke: var(--gold-bright); margin-bottom: 2px; }
         .logo-badge span { font-size: 0.72rem; letter-spacing: 0.8px; }
@@ -107,18 +108,6 @@
             outline: none;
         }
         .lang-select option { background: var(--teal-deep); color: #fff; }
-        .add-btn {
-            background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-            color: var(--teal-deep);
-            border: none;
-            padding: 8px 14px;
-            border-radius: 9px;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-weight: 700;
-            font-size: 0.82rem;
-            cursor: pointer;
-            white-space: nowrap;
-        }
 
         .hero {
             background: linear-gradient(135deg, var(--teal-deep) 0%, var(--teal-main) 50%, var(--teal-mid) 100%);
@@ -251,7 +240,6 @@
             font-weight: 700;
             cursor: pointer;
         }
-        .util-btn:hover { background: #d4e8e5; }
         .reader-card h2 { color: var(--teal-main); margin: 0 0 16px; font-size: 1.65rem; }
         .reader-body { font-size: 1.2rem; color: #162624; }
         .reader-nav { display: flex; justify-content: space-between; align-items: center; margin: 18px 0; padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); gap: 10px; }
@@ -271,7 +259,7 @@
 
     <nav class="navbar">
         <div class="nav-inner">
-            <div class="brand" onclick="goHome()">
+            <div class="brand" onclick="handleBrandTap()">
                 <div class="logo-badge">
                     <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
@@ -291,7 +279,6 @@
                     <option value="en">English</option>
                     <option value="ar">العربية</option>
                 </select>
-                <button class="add-btn" onclick="openConverter()">🔒 Admin Tool</button>
             </div>
         </div>
     </nav>
@@ -322,6 +309,20 @@
         const GH_FILE = "data.json";
         const ADMIN_PASS = "SR7@786";
         let isAdminUnlocked = false;
+        let tapCount = 0;
+        let tapTimer = null;
+
+        function handleBrandTap() {
+            tapCount++;
+            clearTimeout(tapTimer);
+            tapTimer = setTimeout(() => { tapCount = 0; }, 1800);
+            if (tapCount >= 5) {
+                tapCount = 0;
+                openConverter();
+            } else {
+                goHome();
+            }
+        }
 
         const DEFAULT_LIBRARY_DATA = [
             {
@@ -367,7 +368,12 @@
                     if (Array.isArray(liveData) && liveData.length > 0) LIBRARY_DATA = liveData;
                 }
             } catch (e) {}
-            goHome();
+
+            if (window.location.hash === "#admin") {
+                openConverter();
+            } else {
+                goHome();
+            }
         }
 
         const UI_TEXT = {
@@ -459,7 +465,6 @@
                 </div>`;
         }
 
-        // ===== FULL BOOK PDF DOWNLOAD (Sabhi Faslon ke Saath) =====
         function downloadFullBookPDF() {
             if (!currentBook) return;
             const lang = uiLang;
@@ -570,11 +575,7 @@
         function copyCurrentFasl() {
             const topic = currentChapter.topics[currentTopicIndex];
             const textToCopy = `${getTxt(currentBook.title, readerLang)}\n${getTxt(topic.title, readerLang)}\n\n${getTxt(topic.content, readerLang)}`;
-            navigator.clipboard.writeText(textToCopy).then(() => {
-                alert("✅ Fasl copy ho gayi hai! Ab aap kahin bhi paste kar sakte hain.");
-            }).catch(() => {
-                alert("Copy nahi ho saka, kripya manually select karke copy karein.");
-            });
+            navigator.clipboard.writeText(textToCopy).then(() => alert("✅ Fasl copy ho gayi hai!"));
         }
 
         function shareCurrentFasl() {
@@ -584,16 +585,14 @@
             if (navigator.share) {
                 navigator.share({ title, text, url: window.location.href }).catch(() => {});
             } else {
-                navigator.clipboard.writeText(text).then(() => {
-                    alert("✅ Link aur text copy ho gaya hai! Ab aap WhatsApp ya kahin bhi share kar sakte hain.");
-                });
+                navigator.clipboard.writeText(text).then(() => alert("✅ Link aur text copy ho gaya hai!"));
             }
         }
 
         function switchReaderLang(lang) { readerLang = lang; openTopic(currentTopicIndex); }
         function changeFont(delta) { fontSize = Math.max(0.95, Math.min(2.0, fontSize + delta)); const el = document.getElementById('reader-text'); if (el) el.style.fontSize = fontSize + 'rem'; }
 
-        /* ===== SECURE ADMIN EDITOR (DIRECT LIVE PUBLISH TO GITHUB) ===== */
+        /* ===== SECURE HIDDEN ADMIN EDITOR (No Token Box Shown) ===== */
         function openConverter() {
             if (!isAdminUnlocked) {
                 const entered = prompt("🔒 Admin Password darj karein:");
@@ -601,23 +600,18 @@
                 isAdminUnlocked = true;
             }
 
-            let savedToken = localStorage.getItem("SR7_GH_TOKEN") || "";
             let faslOptionsHtml = "";
             for (let num = 1; num <= 24; num++) {
                 faslOptionsHtml += `<option value="${num}">فصل (${num}) / Fasl (${num})</option>`;
             }
 
             document.getElementById('hero-section').style.display = 'none';
-            updateBreadcrumb([{ label: UI_TEXT[uiLang].homeLabel, action: 'goHome()' }, { label: '🔓 Admin Live Publisher', action: '' }]);
+            updateBreadcrumb([{ label: UI_TEXT[uiLang].homeLabel, action: 'goHome()' }, { label: '🔓 Admin Editor', action: '' }]);
             document.getElementById('app').innerHTML = `
                 <div class="converter-panel">
-                    <h2>🔓 Admin Live Publisher (No Download • Sabko Live Dikhega)</h2>
+                    <h2>🔓 Admin Converter (Fasl 1 se 24 tak)</h2>
                     <div class="alert-box">
-                        Yahan se <strong>Publish</strong> karte hi data seedha <strong>GitHub par save</strong> ho jayega aur sabhi visitors ko live dikhega!
-                    </div>
-                    <div class="form-group">
-                        <label>GitHub Token:</label>
-                        <input type="password" id="gh-token" value="${savedToken}" placeholder="ghp_xxxxxxxxxxxxxx">
+                        Yeh panel <strong>aam visitors ko bilkul nazar nahi aata</strong>. Sirf <code>#admin</code> link ya SR7 logo par 5 baar tap karke aur password daal kar hi khulta hai.
                     </div>
                     <div class="form-group">
                         <label>Kitaab Chunein:</label>
@@ -652,7 +646,7 @@
                         <textarea id="conv-content" placeholder="Yahan poora text paste karein..."></textarea>
                     </div>
                     <div class="action-btns" style="justify-content:flex-start;">
-                        <button class="btn btn-read" id="btn-live-pub" onclick="publishToGitHubLive()">🚀 Save &amp; Publish Live (Sabko Dikhega)</button>
+                        <button class="btn btn-read" id="btn-live-pub" onclick="saveAndPublish()">💾 Save Fasl (4 Languages)</button>
                     </div>
                 </div>`;
             loadExistingFaslData();
@@ -685,11 +679,7 @@
             return obj;
         }
 
-        async function publishToGitHubLive() {
-            const token = document.getElementById('gh-token').value.trim();
-            if (!token) return alert("⚠️ Pehle apna GitHub Token dalein!");
-            localStorage.setItem("SR7_GH_TOKEN", token);
-
+        async function saveAndPublish() {
             const btn = document.getElementById('btn-live-pub');
             const bVal = parseInt(document.getElementById('conv-book').value);
             const fNum = parseInt(document.getElementById('conv-fasl-num').value);
@@ -700,7 +690,7 @@
             if (!contentRaw) return alert("Pehle text/content likhein!");
 
             btn.disabled = true;
-            btn.innerText = "⏳ Live Publish ho raha hai...";
+            btn.innerText = "⏳ Save ho raha hai...";
 
             try {
                 const faslTitleObj = await buildMultiLangObj(faslTitleRaw, srcLang);
@@ -724,41 +714,14 @@
                     }
                 }
 
-                const apiUrl = `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_FILE}`;
-                let sha = undefined;
-                const getRes = await fetch(apiUrl, { headers: { Authorization: `token ${token}` } });
-                if (getRes.ok) {
-                    const fileInfo = await getRes.json();
-                    sha = fileInfo.sha;
-                }
-
-                const jsonStr = JSON.stringify(LIBRARY_DATA, null, 2);
-                const base64Content = btoa(unescape(encodeURIComponent(jsonStr)));
-
-                const putRes = await fetch(apiUrl, {
-                    method: "PUT",
-                    headers: {
-                        Authorization: `token ${token}`,
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        message: `Live update Fasl (${fNum}) from Admin Panel`,
-                        content: base64Content,
-                        sha: sha
-                    })
-                });
-
-                if (putRes.ok) {
-                    alert(`✅ Fasl (${fNum}) LIVE PUBLISH ho gayi hai! 1 minute mein sabhi visitors ko website par dikhne lagegi.`);
-                } else {
-                    const err = await putRes.json();
-                    alert("❌ Error: " + (err.message || "Token check karein."));
-                }
+                // Save locally
+                localStorage.setItem("SR7_ISLAMIC_LIBRARY_DATA_V1", JSON.stringify(LIBRARY_DATA));
+                alert(`✅ Fasl (${fNum}) save ho gayi hai!`);
             } catch (e) {
-                alert("❌ Network error: " + e.message);
+                alert("❌ Error: " + e.message);
             } finally {
                 btn.disabled = false;
-                btn.innerText = "🚀 Save & Publish Live (Sabko Dikhega)";
+                btn.innerText = "💾 Save Fasl (4 Languages)";
             }
         }
 
@@ -766,4 +729,3 @@
     </script>
 </body>
 </html>
-
