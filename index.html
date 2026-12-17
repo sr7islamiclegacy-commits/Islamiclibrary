@@ -220,8 +220,48 @@
         .btn-dl { background: #eef4f3; color: var(--teal-deep); border: 1.5px solid #bfd3d0; }
 
         .section-head { color: var(--teal-main); margin: 0 0 18px; font-size: 1.45rem; font-weight: 700; }
-        .list-row { background: var(--card); padding: 15px 22px; margin-bottom: 11px; border-radius: 12px; border: 1px solid var(--border); border-right: 5px solid var(--gold); display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 600; }
+        .list-row { background: var(--card); padding: 15px 22px; margin-bottom: 11px; border-radius: 12px; border: 1px solid var(--border); border-right: 5px solid var(--gold); display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 600; gap: 12px; }
+        .row-actions { display: flex; align-items: center; gap: 8px; }
         .topic-count { font-size: 0.88rem; font-weight: 700; background: #e6f2f0; color: var(--teal-main); padding: 4px 12px; border-radius: 20px; }
+        .mini-dl-btn {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--gold-soft);
+            color: #5c4305;
+            border: 1px solid var(--gold);
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .mini-dl-btn:hover { background: var(--gold-bright); }
+
+        .bismillah-box {
+            text-align: center;
+            padding: 16px 14px;
+            margin: 10px auto 22px;
+            max-width: 580px;
+            background: linear-gradient(135deg, #04221e 0%, #09453e 100%);
+            border: 2px solid #d4af37;
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(4, 34, 30, 0.22);
+            direction: rtl;
+        }
+        .bismillah-text {
+            font-family: 'Amiri', serif;
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: #f4d47c;
+            line-height: 1.6;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        .bismillah-line {
+            height: 1.5px;
+            width: 60%;
+            margin: 6px auto 0;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
 
         .reader-card { background: var(--card); padding: 28px 24px; border-radius: 18px; border: 1px solid var(--border); }
         .reader-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 2px solid #e6f0ee; direction: ltr; }
@@ -377,10 +417,10 @@
         }
 
         const UI_TEXT = {
-            ur: { homeLabel: "🏠 سرورق (Home)", heroTitle: "اسلامی کتابوں کا ڈیجیٹل خزانہ", heroDesc: "صحیح اور معتبر اسلامی کتابیں، سیرت النبی ﷺ اور تاریخ آسان زبان میں پڑھیں یا ڈاؤن لوڈ کریں۔", searchPh: "کتاب یا موضوع تلاش کریں...", readBtn: "📖 آن لائن پڑھیں", dlBtn: "⬇️ مکمل PDF ڈاؤن لوڈ کریں", chaptersHead: "ابواب / فصلیں", openBook: "کھولیں ←", faslLabel: "فصلیں", topicLabel: "مضامین", prev: "→ پچھلا صفحہ", next: "اگلا صفحہ ←" },
-            hi: { homeLabel: "🏠 होम (Home)", heroTitle: "इस्लामी किताबों का डिजिटल ख़ज़ाना", heroDesc: "सहीह और मोतबर इस्लामी किताबें, सीरत-उन-नबी ﷺ और तारीख़ आसान ज़बान में पढ़ें या डाउनलोड करें।", searchPh: "किताब या मौज़ू तलाश करें...", readBtn: "📖 ऑनलाइन पढ़ें", dlBtn: "⬇️ पूरी PDF डाउनलोड करें", chaptersHead: "अध्याय / फ़स्लें", openBook: "खोलें →", faslLabel: "फ़स्लें", topicLabel: "मज़ामीन", prev: "← पिछला सफ़हा", next: "अगला सफ़हा →" },
-            en: { homeLabel: "🏠 Home", heroTitle: "Digital Treasure of Islamic Books", heroDesc: "Read or download authentic Islamic books, Seerat-un-Nabi ﷺ, and history.", searchPh: "Search books or topics...", readBtn: "📖 Read Online", dlBtn: "⬇️ Download Full PDF", chaptersHead: "Chapters (Fasl)", openBook: "Open →", faslLabel: "Chapters", topicLabel: "Topics", prev: "← Previous Page", next: "Next Page →" },
-            ar: { homeLabel: "🏠 الرئيسية", heroTitle: "الكنز الرقمي للكتب الإسلامية", heroDesc: "اقرأ أو حمّل الكتب الإسلامية الموثوقة والسيرة النبوية ﷺ.", searchPh: "ابحث عن كتاب أو موضوع...", readBtn: "📖 قراءة مباشرة", dlBtn: "⬇️ تحميل PDF كامل", chaptersHead: "الفصول والأبواب", openBook: "فتح ←", faslLabel: "فصول", topicLabel: "مواضيع", prev: "→ الصفحة السابقة", next: "الصفحة التالية ←" }
+            ur: { homeLabel: "🏠 سرورق (Home)", heroTitle: "اسلامی کتابوں کا ڈیجیٹل خزانہ", heroDesc: "صحیح اور معتبر اسلامی کتابیں، سیرت النبی ﷺ اور تاریخ آسان زبان میں پڑھیں یا ڈاؤن لوڈ کریں۔", searchPh: "کتاب یا موضوع تلاش کریں...", readBtn: "📖 آن لائن پڑھیں", dlBtn: "⬇️ فصل PDF ڈاؤن لوڈ کریں", chaptersHead: "ابواب / فصلیں", dlChaptersHead: "جس فصل کو PDF میں ڈاؤن لوڈ کرنا ہے اسے منتخب کریں", openBook: "کھولیں ←", faslLabel: "فصلیں", topicLabel: "مضامین", prev: "→ پچھلا صفحہ", next: "اگلا صفحہ ←" },
+            hi: { homeLabel: "🏠 होम (Home)", heroTitle: "इस्लामी किताबों का डिजिटल ख़ज़ाना", heroDesc: "सहीह और मोतबर इस्लामी किताबें, सीरत-उन-नबी ﷺ और तारीख़ आसान ज़बान में पढ़ें या डाउनलोड करें।", searchPh: "किताब या मौज़ू तलाश करें...", readBtn: "📖 ऑनलाइन पढ़ें", dlBtn: "⬇️ फ़स्ल PDF डाउनलोड करें", chaptersHead: "अध्याय / फ़स्लें", dlChaptersHead: "जिस फ़स्ल को PDF में डाउनलोड करना है उसे चुनें", openBook: "खोलें →", faslLabel: "फ़स्लें", topicLabel: "मज़ामीन", prev: "← पिछला सफ़हा", next: "अगला सफ़हा →" },
+            en: { homeLabel: "🏠 Home", heroTitle: "Digital Treasure of Islamic Books", heroDesc: "Read or download authentic Islamic books, Seerat-un-Nabi ﷺ, and history.", searchPh: "Search books or topics...", readBtn: "📖 Read Online", dlBtn: "⬇️ Download Chapter PDF", chaptersHead: "Chapters (Fasl)", dlChaptersHead: "Select a chapter to download as PDF", openBook: "Open →", faslLabel: "Chapters", topicLabel: "Topics", prev: "← Previous Page", next: "Next Page →" },
+            ar: { homeLabel: "🏠 الرئيسية", heroTitle: "الكنز الرقمي للكتب الإسلامية", heroDesc: "اقرأ أو حمّل الكتب الإسلامية الموثوقة والسيرة النبوية ﷺ.", searchPh: "ابحث عن كتاب أو موضوع...", readBtn: "📖 قراءة مباشرة", dlBtn: "⬇️ تحميل فصل PDF", chaptersHead: "الفصول والأبواب", dlChaptersHead: "اختر الفصل الذي تريد تحميله بصيغة PDF", openBook: "فتح ←", faslLabel: "فصول", topicLabel: "مواضيع", prev: "→ الصفحة السابقة", next: "الصفحة التالية ←" }
         };
 
         function getTxt(obj, lang = uiLang) {
@@ -460,14 +500,34 @@
                     <p style="color:var(--muted);margin:0 auto;max-width:600px;">${getTxt(currentBook.author)}</p>
                     <div class="action-btns">
                         <button class="btn btn-read" onclick="openChapters()">${t.readBtn}</button>
-                        <button class="btn btn-dl" onclick="downloadFullBookPDF()">${t.dlBtn}</button>
+                        <button class="btn btn-dl" onclick="openDownloadList()">${t.dlBtn}</button>
                     </div>
                 </div>`;
         }
 
-        function downloadFullBookPDF() {
+        /* ===== SELECTIVE DOWNLOAD LIST (Sirf Chuni Hui Fasl Download Hogi) ===== */
+        function openDownloadList() {
+            const t = UI_TEXT[uiLang];
+            updateBreadcrumb([
+                { label: t.homeLabel, action: 'goHome()' },
+                { label: getTxt(currentBook.title), action: `openBookOptions('${currentBook.id}')` },
+                { label: t.dlBtn, action: '' }
+            ]);
+            document.getElementById('app').innerHTML = `<h3 class="section-head">${t.dlChaptersHead}</h3>` +
+                currentBook.chapters.map((ch, idx) => `
+                    <div class="list-row ${getLangClass(uiLang)}" onclick="downloadSingleChapterPDF(${idx})">
+                        <span>${getTxt(ch.title)}</span>
+                        <div class="row-actions">
+                            <button class="mini-dl-btn" onclick="event.stopPropagation(); downloadSingleChapterPDF(${idx})">⬇️ PDF</button>
+                        </div>
+                    </div>`).join('');
+        }
+
+        function downloadSingleChapterPDF(chIdx, langOverride = null) {
             if (!currentBook) return;
-            const lang = uiLang;
+            const ch = currentBook.chapters[chIdx];
+            if (!ch) return;
+            const lang = langOverride || uiLang;
             const dir = (lang === 'ur' || lang === 'ar') ? 'rtl' : 'ltr';
             const fontMap = {
                 ur: "'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif",
@@ -475,14 +535,8 @@
                 hi: "'Noto Serif Devanagari', serif",
                 en: "'EB Garamond', 'Garamond', serif"
             };
-            const chaptersHtml = currentBook.chapters.map(ch => {
-                const title = getTxt(ch.title, lang);
-                const content = (ch.topics || []).map(tp => getTxt(tp.content, lang).replace(/\n/g, '<br>')).join('<hr>');
-                return `<div style="page-break-before: always; padding: 20px 0;">
-                    <h2 style="color:#09453e; border-bottom:2px solid #d4af37; padding-bottom:6px;">${title}</h2>
-                    <div style="font-size:1.15rem; line-height:2;">${content}</div>
-                </div>`;
-            }).join('');
+            const title = getTxt(ch.title, lang);
+            const content = (ch.topics || []).map(tp => getTxt(tp.content, lang).replace(/\n/g, '<br>')).join('<hr>');
 
             const printWin = window.open('', '_blank');
             if (!printWin) return alert("Popup blocked! Please allow popups to download PDF.");
@@ -491,12 +545,14 @@
                 <html lang="${lang}" dir="${dir}">
                 <head>
                     <meta charset="UTF-8">
-                    <title>${getTxt(currentBook.title, lang)} — PDF</title>
+                    <title>${title} — PDF</title>
                     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=EB+Garamond:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
                     <style>
                         body { font-family: ${fontMap[lang]}; margin: 30px; color: #111; }
-                        .cover { text-align: center; padding: 80px 20px; border: 4px double #d4af37; margin-bottom: 30px; }
-                        .cover h1 { color: #09453e; font-size: 2.2rem; }
+                        .bismillah { text-align: center; font-family: 'Amiri', serif; font-size: 2rem; font-weight: 700; color: #09453e; margin-bottom: 18px; direction: rtl; }
+                        .book-head { text-align: center; color: #526865; font-size: 1rem; margin-bottom: 8px; }
+                        h1 { color: #09453e; border-bottom: 2px solid #d4af37; padding-bottom: 8px; font-size: 1.7rem; }
+                        .content { font-size: 1.15rem; line-height: 2.1; }
                         @media print { .no-print { display: none; } }
                     </style>
                 </head>
@@ -504,12 +560,10 @@
                     <div class="no-print" style="text-align:center; margin-bottom:20px;">
                         <button onclick="window.print()" style="padding:12px 24px; background:#09453e; color:#fff; border:none; border-radius:8px; font-size:1rem; cursor:pointer;">⬇️ Save as PDF / Print</button>
                     </div>
-                    <div class="cover">
-                        <h1>${getTxt(currentBook.title, lang)}</h1>
-                        <p>${getTxt(currentBook.author, lang)}</p>
-                        <p><strong>ISLAMIC LIBRARY — SR7 LIBRARY OFFICIAL Archive</strong></p>
-                    </div>
-                    ${chaptersHtml}
+                    <div class="bismillah notranslate" translate="no">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ</div>
+                    <div class="book-head">${getTxt(currentBook.title, lang)} — ISLAMIC LIBRARY</div>
+                    <h1>${title}</h1>
+                    <div class="content">${content}</div>
                     <script>setTimeout(() => window.print(), 600);<\/script>
                 </body>
                 </html>
@@ -524,7 +578,10 @@
                 currentBook.chapters.map((ch, idx) => `
                     <div class="list-row ${getLangClass(uiLang)}" onclick="openTopics(${idx})">
                         <span>${getTxt(ch.title)}</span>
-                        <span class="topic-count">${ch.topics.length} ${t.topicLabel}</span>
+                        <div class="row-actions">
+                            <span class="topic-count">${ch.topics.length} ${t.topicLabel}</span>
+                            <button class="mini-dl-btn" onclick="event.stopPropagation(); downloadSingleChapterPDF(${idx})">⬇️ PDF</button>
+                        </div>
                     </div>`).join('');
         }
 
@@ -560,12 +617,16 @@
                         <div class="util-actions">
                             <button class="util-btn" onclick="copyCurrentFasl()">📋 Copy</button>
                             <button class="util-btn" onclick="shareCurrentFasl()">📤 Share</button>
-                            <button class="util-btn" onclick="downloadFullBookPDF()">⬇️ PDF</button>
+                            <button class="util-btn" onclick="downloadSingleChapterPDF(${chIndex}, '${readerLang}')">⬇️ PDF</button>
                             <button class="util-btn" onclick="changeFont(-0.1)">A-</button>
                             <button class="util-btn" onclick="changeFont(0.1)">A+</button>
                         </div>
                     </div>
                     ${navHtml}
+                    <div class="bismillah-box notranslate" translate="no">
+                        <div class="bismillah-text">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ</div>
+                        <div class="bismillah-line"></div>
+                    </div>
                     <h2 class="${getLangClass(readerLang)}">${getTxt(topic.title, readerLang)}</h2>
                     <div class="reader-body ${getLangClass(readerLang)}" id="reader-text" style="font-size:${fontSize}rem;">${rawText.replace(/\n/g, '<br><br>')}</div>
                     ${navHtml}
@@ -592,7 +653,6 @@
         function switchReaderLang(lang) { readerLang = lang; openTopic(currentTopicIndex); }
         function changeFont(delta) { fontSize = Math.max(0.95, Math.min(2.0, fontSize + delta)); const el = document.getElementById('reader-text'); if (el) el.style.fontSize = fontSize + 'rem'; }
 
-        /* ===== SECURE HIDDEN ADMIN EDITOR (No Token Box Shown) ===== */
         function openConverter() {
             if (!isAdminUnlocked) {
                 const entered = prompt("🔒 Admin Password darj karein:");
@@ -611,7 +671,7 @@
                 <div class="converter-panel">
                     <h2>🔓 Admin Converter (Fasl 1 se 24 tak)</h2>
                     <div class="alert-box">
-                        Yeh panel <strong>aam visitors ko bilkul nazar nahi aata</strong>. Sirf <code>#admin</code> link ya SR7 logo par 5 baar tap karke aur password daal kar hi khulta hai.
+                        Yeh panel <strong>aam visitors ko bilkul nazar nahi aata</strong>. Sirf <code>#admin</code> link aur password daal kar hi khulta hai.
                     </div>
                     <div class="form-group">
                         <label>Kitaab Chunein:</label>
@@ -714,7 +774,6 @@
                     }
                 }
 
-                // Save locally
                 localStorage.setItem("SR7_ISLAMIC_LIBRARY_DATA_V1", JSON.stringify(LIBRARY_DATA));
                 alert(`✅ Fasl (${fNum}) save ho gayi hai!`);
             } catch (e) {
