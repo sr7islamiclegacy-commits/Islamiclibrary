@@ -344,9 +344,8 @@
     </footer>
 
     <script>
-        const GH_OWNER = "sr7islamiclegacy-commits";
-        const GH_REPO = "Islamiclibrary";
         const GH_FILE = "data.json";
+        const STORAGE_KEY = "SR7_ISLAMIC_LIBRARY_DATA_V1";
         const ADMIN_PASS = "SR7@786";
         let isAdminUnlocked = false;
         let tapCount = 0;
@@ -377,7 +376,6 @@
                 },
                 coverImage: "cover.png",
                 isFeaturedSeerat: true,
-                pdfUrl: "#",
                 chapters: [
                     {
                         id: "fasl-1",
@@ -385,7 +383,12 @@
                         topics: [{
                             id: "topic-1-1",
                             title: { ur: "فصل (1): نبی اکرم ﷺ کا نسب مبارک", hi: "फसल (1): नबी अकरम ﷺ का नसब मुबारक", en: "Chapter (1): Noble Lineage", ar: "الفصل (1): نسب النبي الأكرم ﷺ" },
-                            content: { ur: "ابو القاسم محمد بن عبد اللہ بن عبد المطلب...", hi: "अबू अल-क़ासिम मुहम्मद, बिन अब्दुल्लाह, बिन अब्दुल मुत्तलिब...", en: "Abu al-Qasim Muhammad, son of Abdullah...", ar: "أبو القاسم محمد بن عبد الله..." }
+                            content: {
+                                ur: "ابو القاسم محمد بن عبد اللہ بن عبد المطلب بن ہاشم بن عبد مناف بن قصی بن کلاب بن مرہ بن کعب بن لؤی بن غالب بن فہر بن مالک بن نضر بن کنانہ بن خزیمہ بن مدرکہ بن الیاس بن مضر بن نزار بن معد بن عدنان۔\n\nوالدہ ماجدہ کا نسب مبارک: حضرت آمنہ بنت وہب بن عبد مناف بن زہرہ بن کلاب بن مرہ بن کعب بن لؤی۔",
+                                hi: "अबू अल-क़ासिम मुहम्मद, बिन अब्दुल्लाह, बिन अब्दुल मुत्तलिब, बिन हाशिम, बिन अब्द मुनाफ़, बिन कुसय, बिन किलाब, बिन मुर्रा, बिन क़ाब, बिन लुवई, बिन ग़ालिब, बिन फ़िहर, बिन मालिक, बिन नझर, बिन किनाना, बिन ख़ुज़ैमा, बिन मुद्रिका, बिन इलयास, बिन मुजर, बिन निज़ार, बिन मअद, बिन अदनान।\n\nवालिदा का नसब मुबारक: आमिना बिन्त वहब, बिन अब्द मनाफ़, बिन जुहर, बिन किलाब, बिन मुर्रा, बिन काब, बिन लुवई।",
+                                en: "Abu al-Qasim Muhammad, son of Abdullah, son of Abdul Muttalib, son of Hashim, son of Abd Manaf, son of Qusayy, son of Kilab, son of Murrah, son of Ka'b, son of Lu'ayy, son of Ghalib, son of Fihr, son of Malik, son of Nadr, son of Kinanah, son of Khuzaymah, son of Mudrikah, son of Ilyas, son of Mudar, son of Nizar, son of Ma'add, son of Adnan.",
+                                ar: "أبو القاسم محمد بن عبد الله بن عبد المطلب بن هاشم بن عبد مناف بن قصي بن كلاب بن مرة بن كعب بن لؤي بن غالب بن فهر بن مالك بن النضر بن كنانة بن خزيمة بن مدركة بن إلياس بن مضر بن نزار بن معد بن عدنان."
+                            }
                         }]
                     }
                 ]
@@ -401,13 +404,25 @@
         let currentTopicIndex = 0;
 
         async function loadLivePublicData() {
-            try {
-                const res = await fetch(`./${GH_FILE}?t=${Date.now()}`, { cache: "no-store" });
-                if (res.ok) {
-                    const liveData = await res.json();
-                    if (Array.isArray(liveData) && liveData.length > 0) LIBRARY_DATA = liveData;
-                }
-            } catch (e) {}
+            const localSaved = localStorage.getItem(STORAGE_KEY);
+            if (localSaved) {
+                try {
+                    const parsed = JSON.parse(localSaved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        LIBRARY_DATA = parsed;
+                    }
+                } catch (e) {}
+            } else {
+                try {
+                    const res = await fetch(`./${GH_FILE}?t=${Date.now()}`, { cache: "no-store" });
+                    if (res.ok) {
+                        const liveData = await res.json();
+                        if (Array.isArray(liveData) && liveData.length > 0) {
+                            LIBRARY_DATA = liveData;
+                        }
+                    }
+                } catch (e) {}
+            }
 
             if (window.location.hash === "#admin") {
                 openConverter();
@@ -459,7 +474,7 @@
                     <div class="fb-pill">तरजुमा करने वाले</div><p class="fb-text">मुहम्मद सरफराज बिन कामिल करीम भागलपुरी</p></div>
                     <div style="color:var(--gold-bright);font-size:0.8rem;">❖ ═══ SR7 LIBRARY ═══ ❖</div>
                 </div></div>` : '';
-            return `<div class="cover-frame-box">${fallbackHtml}<img src="${book.coverImage || 'cover.png'}" onerror="this.style.display='none';"></div>`;
+            return `<div class="cover-frame-box">${fallbackHtml}<img src="${book.coverImage || 'cover.png'}" onerror="this.style.display='none';" alt="${getTxt(book.title)}"></div>`;
         }
 
         function goHome() {
@@ -505,7 +520,6 @@
                 </div>`;
         }
 
-        /* ===== SELECTIVE DOWNLOAD LIST (Sirf Chuni Hui Fasl Download Hogi) ===== */
         function openDownloadList() {
             const t = UI_TEXT[uiLang];
             updateBreadcrumb([
@@ -774,8 +788,9 @@
                     }
                 }
 
-                localStorage.setItem("SR7_ISLAMIC_LIBRARY_DATA_V1", JSON.stringify(LIBRARY_DATA));
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(LIBRARY_DATA));
                 alert(`✅ Fasl (${fNum}) save ho gayi hai!`);
+                goHome();
             } catch (e) {
                 alert("❌ Error: " + e.message);
             } finally {
