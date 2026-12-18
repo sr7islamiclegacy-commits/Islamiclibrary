@@ -260,9 +260,9 @@
         <div id="app"></div>
     </main>
     <footer>
-        <strong>ISLAMIC LIBRARY</strong> — SR7 LIBRARY OFFICIAL 
+        <strong>ISLAMIC LIBRARY</strong> — SR7 LIBRARY OFFICIAL Archive
     </footer>
-        <script>
+    <script>
         var GH_OWNER = "sr7islamiclegacy-commits";
         var GH_REPO = "Islamiclibrary";
         var GH_FILE = "data.json";
@@ -306,137 +306,6 @@
             ur: { homeLabel: "🏠 سرورق (Home)", heroTitle: "اسلامی کتابوں کا ڈیجیٹل خزانہ", heroDesc: "صحیح اور معتبر اسلامی کتابیں، سیرت النبی ﷺ اور تاریخ آسان زبان میں پڑھیں یا ڈاؤن لوڈ کریں۔", searchPh: "کتاب یا موضوع تلاش کریں...", readBtn: "📖 آن لائن پڑھیں", dlBtn: "⬇️ فصل PDF ڈاؤن لوڈ کریں", chaptersHead: "ابواب / فصلیں", dlChaptersHead: "جس فصل کو PDF میں ڈاؤن لوڈ کرنا ہے اسے منتخب کریں", openBook: "کھولیں ←", faslLabel: "فصلیں", topicLabel: "مضامین", prev: "→ پچھلا صفحہ", next: "اگلا صفحہ ←" },
             hi: { homeLabel: "🏠 होम (Home)", heroTitle: "इस्लामी किताबों का डिजिटल ख़ज़ाना", heroDesc: "सहीह और मोतबर इस्लामी किताबें, सीरत-उन-नबी ﷺ और तारीख़ आसान ज़बान में पढ़ें या डाउनलोड करें।", searchPh: "किताब या मौज़ू तलाश करें...", readBtn: "📖 ऑनलाइन पढ़ें", dlBtn: "⬇️ फ़स्ल PDF डाउनलोड करें", chaptersHead: "अध्याय / फ़स्लें", dlChaptersHead: "जिस फ़स्ल को PDF में डाउनलोड करना है उसे चुनें", openBook: "खोलें →", faslLabel: "फ़स्लें", topicLabel: "मज़ामीन", prev: "← पिछला सफ़हा", next: "अगला सफ़हा →" },
             en: { homeLabel: "🏠 Home", heroTitle: "Digital Treasure of Islamic Books", heroDesc: "Read or download authentic Islamic books, Seerat-un-Nabi ﷺ, and history.", searchPh: "Search books or topics...", readBtn: "📖 Read Online", dlBtn: "⬇️ Download Chapter PDF", chaptersHead: "Chapters (Fasl)", dlChaptersHead: "Select a chapter to download as PDF", openBook: "Open →", faslLabel: "Chapters", topicLabel: "Topics", prev: "← Previous Page", next: "Next Page →" },
-            ar: { homeLabel: "🏠 الرئيسية", heroTitle: "الكنز الرقمي للكتب الإسلامية", heroDesc: "اقرأ أو حمّل الكتب الإسلامية الموثوقة والسيرة النبوية ﷺ.", searchPh: "ابحث عن كتاب أو موضوع...", readBtn: "📖 قراءة مباشرة", dlBtn: "⬇️ تحميل فصل PDF", chaptersHead: "الفصول والأبواب", dlChaptersHead: "اختر الفصل الذي تريد تحميله بصيغة PDF", openBook: "فتح ←", faslLabel: "فصول", topicLabel: "مواضيع", prev: "→ الصفحة السابقة", next: "الصفحة التالية ←" }
-        };
-        function getTxt(obj, lang) { lang = lang || uiLang; if (!obj) return ""; if (typeof obj === 'string') return obj; return obj[lang] || obj.ur || obj.hi || obj.en || obj.ar || ""; }
-        function getLangClass(lang) { return 'lang-' + (lang || 'ur'); }
-        function changeUILang(lang) {
-            uiLang = lang; readerLang = lang;
-            document.body.className = getLangClass(lang);
-            document.documentElement.dir = (lang === 'ur' || lang === 'ar') ? 'rtl' : 'ltr';
-            document.documentElement.lang = lang;
-            var t = UI_TEXT[lang];
-            document.getElementById('hero-title').innerText = t.heroTitle;
-            document.getElementById('hero-desc').innerText = t.heroDesc;
-            document.getElementById('search').placeholder = t.searchPh;
-            if (!currentBook) goHome();
-            else if (currentChapter) openTopic(currentTopicIndex);
-            else openBookOptions(currentBook.id);
-        }
-        function updateBreadcrumb(items) {
-            document.getElementById('breadcrumb').innerHTML = items.map(function(item, idx) {
-                return idx === items.length - 1 ? '<strong>' + item.label + '</strong>' : '<span onclick="' + item.action + '">' + item.label + '</span> <span>/</span>';
-            }).join('');
-        }
-        function renderCoverBox(book) {
-            var fb = book.isFeaturedSeerat ? '<div class="fallback-ornate-cover"><div class="fallback-inner"><div class="fb-seal">ﷺ</div><div class="fb-tag">सीरत</div><div><div class="fb-title">सीरत-ए-सय्यद अलबशर</div><div class="fb-pill">लिखने वाले</div><p class="fb-text">अल्लामा इमाम मुहिब्बुद्दीन अहमद बिन अबदुल्लाह हुसैनी तबरी मक्की शामी<br>(इंतिकाल 694 हिजरी)</p><div class="fb-pill">तरजुमा करने वाले</div><p class="fb-text">मुहम्मद सरफराज बिन कामिल करीम भागलपुरी</p></div><div style="color:var(--gold-bright);font-size:0.8rem;">❖ ═══ SR7 LIBRARY ═══ ❖</div></div></div>' : '';
-            return '<div class="cover-frame-box">' + fb + '<img src="' + (book.coverImage || 'cover.png') + '" onerror="this.style.display=\'none\';" alt="' + getTxt(book.title) + '"></div>';
-        }
-        function goHome() {
-            currentBook = null; currentChapter = null;
-            document.getElementById('hero-section').style.display = 'block';
-            updateBreadcrumb([{ label: UI_TEXT[uiLang].homeLabel, action: 'goHome()' }]);
-            renderBooks(LIBRARY_DATA);
-        }
-        function renderBooks(books) {
-            var t = UI_TEXT[uiLang], html = '<div class="grid">';
-            for (var i = 0; i < books.length; i++) {
-                var book = books[i];
-                html += '<div class="book-card" onclick="openBookOptions(\'' + book.id + '\')">' + renderCoverBox(book) + '<div class="card-footer-info"><span class="badge">' + (book.chapters ? book.chapters.length : 0) + ' ' + t.faslLabel + '</span><span class="open-link">' + t.openBook + '</span></div></div>';
-            }
-            document.getElementById('app').innerHTML = html + '</div>';
-        }
-        function handleSearch(q) {
-            q = q.trim().toLowerCase();
-            renderBooks(!q ? LIBRARY_DATA : LIBRARY_DATA.filter(function(b) { return JSON.stringify(b).toLowerCase().indexOf(q) !== -1; }));
-        }
-        function openBookOptions(bookId) {
-            currentBook = LIBRARY_DATA.find(function(b) { return b.id === bookId; });
-            if (!currentBook) return goHome();
-            currentChapter = null;
-            document.getElementById('hero-section').style.display = 'none';
-            var t = UI_TEXT[uiLang];
-            updateBreadcrumb([{ label: t.homeLabel, action: 'goHome()' }, { label: getTxt(currentBook.title), action: '' }]);
-            document.getElementById('app').innerHTML = '<div class="option-box"><div class="option-cover-wrap">' + renderCoverBox(currentBook) + '</div><span class="badge">' + getTxt(currentBook.category) + '</span><h2 style="color:var(--teal-main);margin:10px 0 6px;">' + getTxt(currentBook.title) + '</h2><p style="color:var(--muted);margin:0 auto;max-width:600px;">' + getTxt(currentBook.author) + '</p><div class="action-btns"><button class="btn btn-read" onclick="openChapters()">' + t.readBtn + '</button><button class="btn btn-dl" onclick="openDownloadList()">' + t.dlBtn + '</button></div></div>';
-        }
-        function openDownloadList() {
-            var t = UI_TEXT[uiLang], html = '<h3 class="section-head">' + t.dlChaptersHead + '</h3>';
-            updateBreadcrumb([{ label: t.homeLabel, action: 'goHome()' }, { label: getTxt(currentBook.title), action: 'openBookOptions(\'' + currentBook.id + '\')' }, { label: t.dlBtn, action: '' }]);
-            for (var idx = 0; idx < currentBook.chapters.length; idx++) {
-                html += '<div class="list-row ' + getLangClass(uiLang) + '" onclick="downloadSingleChapterPDF(' + idx + ')"><span>' + getTxt(currentBook.chapters[idx].title) + '</span><div class="row-actions"><button class="mini-dl-btn" onclick="event.stopPropagation(); downloadSingleChapterPDF(' + idx + ')">⬇️ PDF</button></div></div>';
-            }
-            document.getElementById('app').innerHTML = html;
-        }
-        function downloadSingleChapterPDF(chIdx, langOverride) {
-            if (!currentBook || !currentBook.chapters[chIdx]) return;
-            var ch = currentBook.chapters[chIdx], lang = langOverride || uiLang, dir = (lang === 'ur' || lang === 'ar') ? 'rtl' : 'ltr';
-            var fontMap = { ur: "'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif", ar: "'Amiri',serif", hi: "'Noto Serif Devanagari',serif", en: "'EB Garamond','Garamond',serif" };
-            var title = getTxt(ch.title, lang), content = (ch.topics || []).map(function(tp) { return getTxt(tp.content, lang).replace(/\n/g, '<br>'); }).join('<hr>');
-            var printWin = window.open('', '_blank');
-            if (!printWin) return alert("Popup blocked! Please allow popups.");
-            printWin.document.open();
-            printWin.document.write('<!DOCTYPE html><html lang="' + lang + '" dir="' + dir + '"><head><meta charset="UTF-8"><title>' + title + '</title><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=EB+Garamond:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet"><style>body{font-family:' + fontMap[lang] + ';margin:30px;color:#111;}.bismillah{text-align:center;font-family:\'Amiri\',serif;font-size:2rem;font-weight:700;color:#09453e;margin-bottom:18px;direction:rtl;}h1{color:#09453e;border-bottom:2px solid #d4af37;padding-bottom:8px;font-size:1.7rem;}.content{font-size:1.15rem;line-height:2.1;}@media print{.no-print{display:none;}}</style></head><body><div class="no-print" style="text-align:center;margin-bottom:20px;"><button onclick="window.print()" style="padding:12px 24px;background:#09453e;color:#fff;border:none;border-radius:8px;cursor:pointer;">⬇️ Save as PDF</button></div><div class="bismillah notranslate" translate="no">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ</div><h1>' + title + '</h1><div class="content">' + content + '</div></body></html>');
-            printWin.document.close();
-            setTimeout(function() { printWin.print(); }, 700);
-        }
-        function openChapters() {
-            var t = UI_TEXT[uiLang], html = '<h3 class="section-head">' + t.chaptersHead + '</h3>';
-            updateBreadcrumb([{ label: t.homeLabel, action: 'goHome()' }, { label: getTxt(currentBook.title), action: 'openBookOptions(\'' + currentBook.id + '\')' }, { label: t.chaptersHead, action: '' }]);
-            for (var idx = 0; idx < currentBook.chapters.length; idx++) {
-                var ch = currentBook.chapters[idx];
-                html += '<div class="list-row ' + getLangClass(uiLang) + '" onclick="openTopics(' + idx + ')"><span>' + getTxt(ch.title) + '</span><div class="row-actions"><span class="topic-count">' + (ch.topics ? ch.topics.length : 0) + ' ' + t.topicLabel + '</span><button class="mini-dl-btn" onclick="event.stopPropagation(); downloadSingleChapterPDF(' + idx + ')">⬇️ PDF</button></div></div>';
-            }
-            document.getElementById('app').innerHTML = html;
-        }
-        function openTopics(chIdx) {
-            if (chIdx < 0 || chIdx >= currentBook.chapters.length) return;
-            currentChapter = currentBook.chapters[chIdx];
-            openTopic(0);
-        }
-        function openTopic(tpIdx) {
-            currentTopicIndex = tpIdx;
-            var topic = currentChapter.topics[tpIdx], t = UI_TEXT[uiLang], chIndex = currentBook.chapters.indexOf(currentChapter), rawText = getTxt(topic.content, readerLang);
-            updateBreadcrumb([{ label: t.homeLabel, action: 'goHome()' }, { label: getTxt(currentBook.title), action: 'openBookOptions(\'' + currentBook.id + '\')' }, { label: getTxt(currentChapter.title, readerLang), action: 'openChapters()' }]);
-            var navHtml = '<div class="reader-nav"><button class="btn btn-dl" ' + (chIndex === 0 ? 'disabled style="opacity:0.4"' : '') + ' onclick="openTopics(' + (chIndex - 1) + ')">' + t.prev + '</button><button class="btn btn-read" ' + (chIndex === currentBook.chapters.length - 1 ? 'disabled style="opacity:0.4"' : '') + ' onclick="openTopics(' + (chIndex + 1) + ')">' + t.next + '</button></div>';
-            document.getElementById('app').innerHTML = '<div class="reader-card"><div class="reader-toolbar"><div class="book-translate-bar"><span>ترجمہ:</span><button class="tr-btn ' + (readerLang === 'ur' ? 'active' : '') + '" onclick="switchReaderLang(\'ur\')">اردو</button><button class="tr-btn ' + (readerLang === 'hi' ? 'active' : '') + '" onclick="switchReaderLang(\'hi\')">हिंदी</button><button class="tr-btn ' + (readerLang === 'en' ? 'active' : '') + '" onclick="switchReaderLang(\'en\')">English</button><button class="tr-btn ' + (readerLang === 'ar' ? 'active' : '') + '" onclick="switchReaderLang(\'ar\')">العربية</button></div><div class="util-actions"><button class="util-btn" onclick="copyCurrentFasl()">📋 Copy</button><button class="util-btn" onclick="shareCurrentFasl()">📤 Share</button><button class="util-btn" onclick="downloadSingleChapterPDF(' + chIndex + ', \'' + readerLang + '\')">⬇️ PDF</button><button class="util-btn" onclick="changeFont(-0.1)">A-</button><button class="util-btn" onclick="changeFont(0.1)">A+</button></div></div>' + navHtml + '<div class="bismillah-box notranslate" translate="no"><div class="bismillah-text">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ</div><div class="bismillah-line"></div></div><h2 class="' + getLangClass(readerLang) + '">' + getTxt(topic.title, readerLang) + '</h2><div class="reader-body ' + getLangClass(readerLang) + '" id="reader-text" style="font-size:' + fontSize + 'rem;">' + rawText.replace(/\n/g, '<br><br>') + '</div>' + navHtml + '</div>';
-            var bodyEl = document.getElementById('reader-text');
-            if (bodyEl && readerLang !== 'hi' && /[\u0900-\u097F]/.test(rawText)) {
-                bodyEl.innerHTML = '<p style="opacity:0.65;text-align:center;">⏳ ترجمہ ہو رہا ہے...</p>';
-                translateText(rawText, readerLang).then(function(tr) {
-                    topic.content[readerLang] = tr;
-                    var el = document.getElementById('reader-text');
-                    if (el) el.innerHTML = tr.replace(/\n/g, '<br><br>');
-                });
-            }
-        }
-        function copyCurrentFasl() {
-            var topic = currentChapter.topics[currentTopicIndex];
-            navigator.clipboard.writeText(getTxt(currentBook.title, readerLang) + '\n' + getTxt(topic.title, readerLang) + '\n\n' + getTxt(topic.content, readerLang)).then(function() { alert("✅ Fasl copy ho gayi hai!"); });
-        }
-        function shareCurrentFasl() {
-            var topic = currentChapter.topics[currentTopicIndex];
-            var title = getTxt(currentBook.title, readerLang) + ' — ' + getTxt(topic.title, readerLang);
-            var text = title + '\n\n' + getTxt(topic.content, readerLang).slice(0, 300) + '...\n\nRead: ' + window.location.href;
-            if (navigator.share) navigator.share({ title: title, text: text, url: window.location.href }).catch(function() {});
-            else navigator.clipboard.writeText(text).then(function() { alert("✅ Link copy ho gaya!"); });
-        }
-        function switchReaderLang(lang) { readerLang = lang; openTopic(currentTopicIndex); }
-        function changeFont(delta) { fontSize = Math.max(0.95, Math.min(2.0, fontSize + delta)); var el = document.getElementById('reader-text'); if (el) el.style.fontSize = fontSize + 'rem'; }
-        function openConverter() {
-            if (!isAdminUnlocked) {
-                if (prompt("🔒 Admin Password darj karein:") !== ADMIN_PASS) { alert("❌ Galat Password!"); return goHome(); }
-                isAdminUnlocked = true;
-            }
-            var savedToken = localStorage.getItem("SR7_GH_TOKEN") || "", fOpts = "", bOpts = "";
-            for (var num = 1; num <= 24; num++) fOpts += '<option value="' + num + '">فصل (' + num + ')</option>';
-            for (var b = 0; b < LIBRARY_DATA.length; b++) bOpts += '<option value="' + b + '">' + getTxt(LIBRARY_DATA[b].title, 'ur') + '</option>';
-            document.getElementById('hero-section').style.display = 'none';
-            updateBreadcrumb([{ label: UI_TEXT[uiLang].homeLabel, action: 'goHome()' }, { label: '🔓 Admin Live Publisher', action: '' }]);
-            document.getElementById('app').innerHTML = '<div class="converter-panel"><h2>🔓 Admin Live Publisher (Fasl 1-24)</h2><div class="alert-box">Sirf <code>#admin</code> link se khulta hai. <strong>GitHub Token</strong> 1 baar dalein.</div><div class="form-group"><label>GitHub Token:</label><input type="password" id="gh-token" value="' + savedToken + '" placeholder="ghp_xxx"></div><div class="form-group"><label>Kitaab:</label><select id="conv-book">' + bOpts + '</select></div><div class="form-group"><label>Fasl:</label><select id="conv-fasl-num" onchange="loadExistingFaslData()">' + fOpts + '</select></div><div class="form-group"><label>Action:</label><select id="conv-mode"><option value="replace">Replace</option><option value="append">Append</option></select></div><div class="form-group"><label>Input Language:</label><select id="conv-src-lang" onchange="loadExistingFaslData()"><option value="ur">Urdu</option><option value="hi">Hindi</option><option value="en">English</option><option value="ar">Arabic</option></select></div><div class="form-group"><label>Title:</label><input type="text" id="conv-fasl-title"></div><div class="form-group"><label>Content:</label><textarea id="conv-content"></textarea></div><button class="btn btn-read" id="btn-live-pub" onclick="publishToGitHubLive()">🚀 Translate & Publish Live</button><div id="pub-status" style="margin-top:12px;font-weight:700;color:var(--teal-main);"></div></div>';
-            loadExistingFaslData();
-        }
-        function
-                en: { homeLabel: "🏠 Home", heroTitle: "Digital Treasure of Islamic Books", heroDesc: "Read or download authentic Islamic books, Seerat-un-Nabi ﷺ, and history.", searchPh: "Search books or topics...", readBtn: "📖 Read Online", dlBtn: "⬇️ Download Chapter PDF", chaptersHead: "Chapters (Fasl)", dlChaptersHead: "Select a chapter to download as PDF", openBook: "Open →", faslLabel: "Chapters", topicLabel: "Topics", prev: "← Previous Page", next: "Next Page →" },
             ar: { homeLabel: "🏠 الرئيسية", heroTitle: "الكنز الرقمي للكتب الإسلامية", heroDesc: "اقرأ أو حمّل الكتب الإسلامية الموثوقة والسيرة النبوية ﷺ.", searchPh: "ابحث عن كتاب أو موضوع...", readBtn: "📖 قراءة مباشرة", dlBtn: "⬇️ تحميل فصل PDF", chaptersHead: "الفصول والأبواب", dlChaptersHead: "اختر الفصل الذي تريد تحميله بصيغة PDF", openBook: "فتح ←", faslLabel: "فصول", topicLabel: "مواضيع", prev: "→ الصفحة السابقة", next: "الصفحة التالية ←" }
         };
         function getTxt(obj, lang) { lang = lang || uiLang; if (!obj) return ""; if (typeof obj === 'string') return obj; return obj[lang] || obj.ur || obj.hi || obj.en || obj.ar || ""; }
@@ -621,4 +490,36 @@
                 var book = LIBRARY_DATA[bVal], faslId = "fasl-" + fNum, ch = book.chapters.find(function(c) { return c.id === faslId; });
                 if (!ch) {
                     book.chapters.push({ id: faslId, title: titleObj, topics: [{ id: "topic-" + fNum + "-1", title: titleObj, content: contentObj }] });
-                    book.chapters.sort(function(a, b) { return parseInt(a.id.replace('fasl-', ''), 10) - parseIn
+                    book.chapters.sort(function(a, b) { return parseInt(a.id.replace('fasl-', ''), 10) - parseInt(b.id.replace('fasl-', ''), 10); });
+                } else {
+                    ch.title = titleObj;
+                    if (mode === 'replace' || !ch.topics.length) ch.topics = [{ id: "topic-" + fNum + "-1", title: titleObj, content: contentObj }];
+                    else ['ur', 'hi', 'en', 'ar'].forEach(function(l) { ch.topics[0].content[l] = (ch.topics[0].content[l] || "") + "\n\n" + contentObj[l]; });
+                }
+                setStatus("⏳ GitHub par save ho raha hai...");
+                var apiUrl = "https://api.github.com/repos/" + GH_OWNER + "/" + GH_REPO + "/contents/" + GH_FILE, sha;
+                var getRes = await fetch(apiUrl, { headers: { Authorization: "token " + token } });
+                if (getRes.ok) sha = (await getRes.json()).sha;
+                var putRes = await fetch(apiUrl, { method: "PUT", headers: { Authorization: "token " + token, "Content-Type": "application/json" }, body: JSON.stringify({ message: "Update Fasl (" + fNum + ")", content: btoa(unescape(encodeURIComponent(JSON.stringify(LIBRARY_DATA, null, 2)))), sha: sha }) });
+                if (putRes.ok) { alert("✅ Fasl (" + fNum + ") LIVE PUBLISH ho gayi!"); goHome(); }
+                else { var err = await putRes.json(); alert("❌ Error: " + (err.message || "Token check karein")); }
+            } catch (e) { alert("❌ Error: " + e.message); }
+            finally { btn.disabled = false; btn.innerText = "🚀 Translate & Publish Live"; }
+        }
+        async function loadLivePublicData() {
+            if (window.location.hash === "#admin") openConverter(); else goHome();
+            try {
+                var res = await fetch("./" + GH_FILE + "?t=" + Date.now(), { cache: "no-store" });
+                if (res.ok) {
+                    var liveData = await res.json();
+                    if (Array.isArray(liveData) && liveData.length > 0) {
+                        LIBRARY_DATA = liveData;
+                        if (window.location.hash !== "#admin" && !currentBook) goHome();
+                    }
+                }
+            } catch (e) {}
+        }
+        loadLivePublicData();
+    </script>
+</body>
+</html>
