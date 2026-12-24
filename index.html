@@ -295,14 +295,8 @@
             ar: { homeLabel: "🏠 الرئيسية", heroTitle: "الكنز الرقمي للكتب الإسلامية", heroDesc: "اقرأ أو حمّل الكتب الإسلامية الموثوقة والسيرة النبوية ﷺ.", searchPh: "ابحث عن كتاب أو موضوع...", readBtn: "📖 قراءة مباشرة", dlBtn: "⬇️ تحميل PDF", openBook: "فتح ←", topicLabel: "مواضيع", prev: "→ الصفحة السابقة", next: "الصفحة التالية ←", emptyLib: "لا توجد كتب بعد. أضف الكتب من <code>#admin</code> وقم برفع <code>data.json</code>." }
         };
 
-        function getBookType(book) {
-            return (book && book.structureType) ? book.structureType : 'fasl';
-        }
-        function getTypeLabel(book, lang) {
-            var type = getBookType(book);
-            var map = TYPE_LABELS[type] || TYPE_LABELS.fasl;
-            return map[lang || uiLang] || map.ur;
-        }
+        function getBookType(book) { return (book && book.structureType) ? book.structureType : 'fasl'; }
+        function getTypeLabel(book, lang) { var type = getBookType(book); var map = TYPE_LABELS[type] || TYPE_LABELS.fasl; return map[lang || uiLang] || map.ur; }
         function getTxt(obj, lang) { lang = lang || uiLang; if (!obj) return ""; if (typeof obj === 'string') return obj; return obj[lang] || obj.ur || obj.hi || obj.en || obj.ar || ""; }
         function getLangClass(lang) { return 'lang-' + (lang || 'ur'); }
         function changeUILang(lang) {
@@ -416,7 +410,7 @@
             var bodyEl = document.getElementById('reader-text');
             if (bodyEl && readerLang !== 'hi' && /[\u0900-\u097F]/.test(rawText)) {
                 bodyEl.innerHTML = '<p style="opacity:0.65;text-align:center;">⏳ ترجمہ ہو رہا ہے...</p>';
-                translateText(rawText, readerLang).then(function(tr) {
+                translateText(rawText, readerLang, null, 'hi').then(function(tr) {
                     topic.content[readerLang] = tr;
                     var el = document.getElementById('reader-text');
                     if (el) el.innerHTML = tr.replace(/\n/g, '<br><br>');
@@ -548,7 +542,7 @@
             var bOpts = "";
             for (var b = 0; b < LIBRARY_DATA.length; b++) bOpts += '<option value="' + b + '">' + getTxt(LIBRARY_DATA[b].title, 'ur') + '</option>';
             document.getElementById('app').innerHTML = '<div class="converter-panel"><h2>📝 Mazmoon / Fasl Add ya Edit Karein</h2>' + tabsHtml +
-                '<div class="alert-box">Sirf <code>#admin</code> link se khulta hai. Pehle kitab chunein — uske type ke hisaab se Fasl / Baab / Direct box khud badal jayega.</div>' +
+                '<div class="alert-box">Sirf <code>#admin</code> link se khulta hai. Pehle kitab chunein — ismein powerful double-endpoint translation engine laga hai jo badi se badi file ko charon zabanon mein translate karta hai.</div>' +
                 '<div class="form-group"><label>Kitaab Chunein:</label><select id="conv-book" onchange="renderContentNumberSelector()">' + bOpts + '</select></div>' +
                 '<div class="form-group" id="conv-num-wrap"></div>' +
                 '<div class="form-group"><label>Action:</label><select id="conv-mode"><option value="replace">Replace</option><option value="append">Append</option></select></div>' +
@@ -660,36 +654,72 @@
             document.getElementById('conv-content').value = (existing && existing.topics && existing.topics[0]) ? getTxt(existing.topics[0].content, srcLang) : "";
         }
         function sleep(ms) { return new Promise(function(r) { setTimeout(r, ms); }); }
-        async function translateText(text, targetLang, statusCb) {
+        async function translateChunkSingle(chunk, srcLang, targetLang) {
+            var urls = [
+                "https://translate.googleapis.com/translate_a/single?client=gtx&sl=" + srcLang + "&tl=" + targetLang + "&dt=t&q=" + encodeURIComponent(chunk),
+                "https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=" + srcLang + "&tl=" + targetLang + "&q=" + encodeURIComponent(chunk)
+            ];
+            for (var attempt = 1; attempt <= 5; attempt++) {
+                for (var u = 0; u < urls.length; u++) {
+                    try {
+                        var res = await fetch(urls[u]);
+                        if (!res.ok) continue;
+                        var data = await res.json();
+                        if (u === 0 && Array.isArray(data[0])) {
+                            return data[0].map(function(item) { return item[0]; }).join('');
+                        } else if (u === 1 && Array.isArray(data) && data[0]) {
+                            return (typeof data[0] === 'string') ? data[0] : data[0][0];
+                        }
+                    } catch (e) {}
+                }
+                await sleep(1000 * attempt);
+            }
+            return null;
+        }
+        async function translateText(text, targetLang, statusCb, srcLang) {
             if (!text) return "";
-            var lines = text.split('\n'), chunks = [], cur = "";
-            for (var i = 0; i < lines.length; i++) {
-                if ((cur + "\n" + lines[i]).length > 450) { if (cur) chunks.push(cur); cur = lines[i]; }
-                else cur = cur ? (cur + "\n" + lines[i]) : lines[i];
+            srcLang = srcLang || "auto";
+            var paragraphs = text.split('\n');
+            var chunks = [], cur = "";
+            for (var i = 0; i < paragraphs.length; i++) {
+                var line = paragraphs[i];
+                if ((cur + "\n" + line).length > 380) {
+                    if (cur) chunks.push(cur);
+                    if (line.length > 380) {
+                        var words = line.split(' '), sub = "";
+                        for (var w = 0; w < words.length; w++) {
+                            if ((sub + " " + words[w]).length > 380) {
+                                if (sub) chunks.push(sub);
+                                sub = words[w];
+                            } else sub = sub ? (sub + " " + words[w]) : words[w];
+                        }
+                        cur = sub;
+                    } else cur = line;
+                } else {
+                    cur = cur ? (cur + "\n" + line) : line;
+                }
             }
             if (cur) chunks.push(cur);
             var out = [];
             for (var idx = 0; idx < chunks.length; idx++) {
                 if (!chunks[idx].trim()) { out.push(""); continue; }
-                if (statusCb) statusCb("⏳ " + targetLang.toUpperCase() + " (" + (idx + 1) + "/" + chunks.length + ")...");
-                var tr = chunks[idx];
-                for (var a = 1; a <= 3; a++) {
-                    try {
-                        var res = await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=" + targetLang + "&dt=t&q=" + encodeURIComponent(chunks[idx]));
-                        if (!res.ok) throw new Error("Limit");
-                        var data = await res.json();
-                        tr = data[0].map(function(item) { return item[0]; }).join('');
-                        break;
-                    } catch (e) { await sleep(700 * a); }
-                }
-                out.push(tr);
-                await sleep(220);
+                if (statusCb) statusCb("⏳ " + targetLang.toUpperCase() + " translate ho raha hai (" + (idx + 1) + "/" + chunks.length + ")...");
+                var tr = await translateChunkSingle(chunks[idx], srcLang, targetLang);
+                out.push(tr !== null ? tr : chunks[idx]);
+                await sleep(450);
             }
             return out.join('\n');
         }
         async function buildMultiLangObj(text, srcLang, statusCb) {
             var langs = ['ur', 'hi', 'en', 'ar'], obj = {};
-            for (var i = 0; i < langs.length; i++) obj[langs[i]] = (langs[i] === srcLang) ? text : await translateText(text, langs[i], statusCb);
+            for (var i = 0; i < langs.length; i++) {
+                if (langs[i] === srcLang) {
+                    obj[langs[i]] = text;
+                } else {
+                    obj[langs[i]] = await translateText(text, langs[i], statusCb, srcLang);
+                    await sleep(600);
+                }
+            }
             return obj;
         }
         async function saveFaslData() {
@@ -765,3 +795,4 @@
     </script>
 </body>
 </html>
+
