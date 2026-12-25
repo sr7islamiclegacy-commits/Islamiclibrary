@@ -189,11 +189,12 @@
             left: 50%;
             transform: translate(-50%, -52%) scaleX(0.72) scaleY(1.22);
             font-family: 'EB Garamond', Georgia, serif;
-            font-size: clamp(14rem, 32vw, 24rem);
+            font-size: clamp(10rem, 32vw, 24rem);
             font-weight: 800;
             letter-spacing: 0.04em;
             line-height: 1;
-            color: rgba(212, 175, 55, 0.09);
+            color: rgba(247, 220, 132, 0.22);
+            text-shadow: 0 0 28px rgba(212, 175, 55, 0.18);
             white-space: nowrap;
             pointer-events: none;
             user-select: none;
@@ -540,6 +541,7 @@
             .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
             .stat-item { border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
             .stat-item:nth-child(3), .stat-item:nth-child(4) { border-bottom: none; }
+            .hero-watermark { font-size: clamp(9.5rem, 42vw, 15rem); transform: translate(-50%, -50%) scaleX(0.70) scaleY(1.25); color: rgba(247, 220, 132, 0.24); }
         }
     </style>
 </head>
