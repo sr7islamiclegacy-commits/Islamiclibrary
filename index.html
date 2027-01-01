@@ -476,6 +476,34 @@
       background: linear-gradient(180deg, #fff 0%, #eef6f2 100%);
       box-shadow: 0 0 0 3px rgba(11, 65, 48, 0.12);
     }
+    
+    .shelf-cover {
+      width: 100%;
+      aspect-ratio: 9 / 13;
+      border-radius: 10px;
+      overflow: hidden;
+      background: linear-gradient(160deg, #0b4130 0%, #06291e 100%);
+      border: 1px solid rgba(201, 164, 92, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-align: center;
+      padding: 8px;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .shelf-cover img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .shelf-tile h4 { margin: 6px 0 4px; color: var(--emerald-deep); font-size: 1.05rem; }
     .meta-line { font-size: 0.84rem; color: var(--muted); }
     .cat-tag {
@@ -650,13 +678,10 @@
       </div>
 
       <div class="nav-links">
-        <a href="#top" class="active">Home</a>
-        <a href="#featured">About Us</a>
-        <a href="#shelf">Digital Library</a>
-        <a href="#shelf">Categories</a>
-        <a href="#shelf">Scholars</a>
-        <a href="#shelf">Islamic History</a>
-        <a href="#footer">Contact</a>
+        <a href="#top" class="active" id="navHome">ہوم</a>
+        <a href="#all-books-trigger" id="navAllBooks">تمام کتابیں</a>
+        <a href="#about-section" id="navAboutUs">ہمارے بارے میں</a>
+        <a href="#footer" id="navContactUs">رابطہ کریں</a>
       </div>
 
       <div class="nav-right">
@@ -918,6 +943,48 @@
     </div>
   </div>
 
+  
+  <!-- ABOUT US MODAL (NAVBAR ONLY) -->
+  <div class="modal-bg" id="aboutModal">
+    <div class="modal-box" style="max-width:640px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+        <div class="featured-kicker" id="aboutModalKicker" style="margin:0;">لامحدود اسلامی لائبریری</div>
+        <span class="cat-tag" id="aboutModalBadge">لامحدود · Unlimited</span>
+      </div>
+      <h3 id="aboutModalTitle" style="margin:0 0 10px; color:var(--emerald-deep);">ہمارے بارے میں — SR7 Islamic Library</h3>
+      <p id="aboutModalBody" style="margin:0 0 14px; color:var(--muted); line-height:1.95;"></p>
+      <div style="background:var(--ivory); border:1px solid var(--border); border-radius:14px; padding:14px; color:var(--ink); font-size:0.95rem; line-height:1.85;" id="aboutModalPoints"></div>
+      <div class="modal-foot">
+        <button class="btn outline" data-close="aboutModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT US MODAL (NAVBAR ONLY) -->
+  <div class="modal-bg" id="contactModal">
+    <div class="modal-box" style="max-width:520px;">
+      <div class="featured-kicker" id="contactModalKicker" style="margin:0 0 6px;">SR7 Islamic Library</div>
+      <h3 id="contactModalTitle" style="margin:0 0 12px; color:var(--emerald-deep);">رابطہ کریں — Contact Us</h3>
+      <div style="display:flex; flex-direction:column; gap:10px; font-size:0.96rem;">
+        <div style="background:var(--ivory); border:1px solid var(--border); border-radius:12px; padding:12px;">
+          <strong id="contactEmailLabel">Email / Gmail:</strong>
+          <div><a href="mailto:sr7library@gmail.com" style="color:var(--emerald); font-weight:700; text-decoration:none;">sr7library@gmail.com</a></div>
+        </div>
+        <div style="background:var(--ivory); border:1px solid var(--border); border-radius:12px; padding:12px;">
+          <strong id="contactPhoneLabel">Phone / WhatsApp:</strong>
+          <div><a href="tel:+919999999999" style="color:var(--emerald); font-weight:700; text-decoration:none;" dir="ltr">+91 99999 99999</a></div>
+        </div>
+        <div style="background:var(--ivory); border:1px solid var(--border); border-radius:12px; padding:12px;">
+          <strong id="contactOrgLabel">Archive:</strong>
+          <div id="contactOrgVal">SR7 Islamic Library — Official Digital Archive</div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn outline" data-close="contactModal">Close</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
@@ -933,6 +1000,10 @@
 
     const UI_TEXT = {
       ur: {
+        navHome: "ہوم",
+        navAllBooks: "تمام کتابیں",
+        navAboutUs: "ہمارے بارے میں",
+        navContactUs: "رابطہ کریں",
         heroMain: "اسلامی کتابوں کا ڈیجیٹل خزانہ",
         heroSub: "صحیح اور معتبر اسلامی کتابیں، سیرت النبی ﷺ اور تاریخ آسان زبان میں پڑھیں یا ڈاؤن لوڈ کریں۔",
         featuredKicker: "منتخب اسلامی کتاب",
@@ -946,9 +1017,23 @@
         copy: "📋 کاپی کریں",
         save: "🔖 محفوظ کریں",
         saved: "✓ محفوظ شدہ",
-        share: "📤 شیئر کریں"
+        share: "📤 شیئر کریں",
+        aboutKicker: "لامحدود اسلامی لائبریری",
+        aboutBadge: "لامحدود · Unlimited",
+        aboutTitle: "ہمارے بارے میں — SR7 Islamic Library",
+        aboutBody: "یہ علمی پلیٹ فارم صرف کسی ایک کتاب تک محدود نہیں بلکہ لامحدود (Unlimited) اسلامی ذخیرہ ہے۔ یہاں سیرت النبی ﷺ، حدیث، فقہ، تاریخ، عقائد اور دیگر معتبر کتابیں شامل کی جا سکتی ہیں تاکہ قارئین اردو، عربی، انگریزی اور ہندی میں آسانی سے پڑھ سکیں، محفوظ کر سکیں اور ڈاؤن لوڈ کر سکیں۔",
+        aboutPoints: "• لامحدود کتابیں اور فصلیں شامل کرنے کی سہولت\n• ہر کتاب کا الگ سرورق (Front Page)، مطالعہ اور ڈاؤن لوڈ\n• اردو، عربی، انگریزی اور ہندی میں پریمیم فونٹس",
+        contactTitle: "رابطہ کریں — Contact Us",
+        contactEmailLabel: "ای میل / جی میل (Gmail):",
+        contactPhoneLabel: "فون / واٹس ایپ نمبر:",
+        contactOrgLabel: "ادارہ / لائبریری:",
+        contactOrgVal: "SR7 Islamic Library — لامحدود ڈیجیٹل آرکائیو"
       },
       en: {
+        navHome: "Home",
+        navAllBooks: "All Books",
+        navAboutUs: "About Us",
+        navContactUs: "Contact Us",
         heroMain: "Digital Treasure of Islamic Books",
         heroSub: "Read and download authentic Islamic literature, Seerat-un-Nabi ﷺ, and history in simple language.",
         featuredKicker: "Featured Islamic Book",
@@ -962,9 +1047,23 @@
         copy: "📋 Copy",
         save: "🔖 Save",
         saved: "✓ Saved",
-        share: "📤 Share"
+        share: "📤 Share",
+        aboutKicker: "Unlimited Islamic Archive",
+        aboutBadge: "Unlimited Library",
+        aboutTitle: "About Us — SR7 Islamic Library",
+        aboutBody: "SR7 Islamic Library is not limited to a single book—it is an unlimited, ever-expanding digital archive. Seerat, Hadith, Fiqh, Islamic history, and scholarly works can be added without restriction so readers worldwide can read, bookmark, and download them in Urdu, Arabic, English, and Hindi.",
+        aboutPoints: "• Unlimited books and chapters support\n• Individual front-page cover, reader, and download per book\n• Dedicated fonts for Urdu, Arabic, English, and Hindi",
+        contactTitle: "Contact Us",
+        contactEmailLabel: "Email / Gmail:",
+        contactPhoneLabel: "Phone / WhatsApp:",
+        contactOrgLabel: "Organization:",
+        contactOrgVal: "SR7 Islamic Library — Unlimited Digital Archive"
       },
       hi: {
+        navHome: "होम",
+        navAllBooks: "सभी किताबें",
+        navAboutUs: "हमारे बारे में",
+        navContactUs: "संपर्क करें",
         heroMain: "इस्लामी किताबों का डिजिटल ख़ज़ाना",
         heroSub: "सही और मुअतबर इस्लामी किताबें, सीरत-उन-नबी ﷺ और तारीख़ आसान ज़बान में पढ़ें या डाउनलोड करें।",
         featuredKicker: "चुनिंदा इस्लामी किताब",
@@ -978,9 +1077,23 @@
         copy: "📋 कॉपी करें",
         save: "🔖 महफ़ूज़ करें",
         saved: "✓ महफ़ूज़ है",
-        share: "📤 शेयर करें"
+        share: "📤 शेयर करें",
+        aboutKicker: "असीमित इस्लामी पुस्तकालय",
+        aboutBadge: "असीमित · Unlimited",
+        aboutTitle: "हमारे बारे में — SR7 Islamic Library",
+        aboutBody: "यह प्लेटफ़ॉर्म केवल एक किताब तक सीमित नहीं है, बल्कि एक असीमित (Unlimited) इस्लामी डिजिटल संग्रह है। इसमें सीरत, हदीस, फ़िक़्ह, तारीख़ और अन्य किताबें बिना किसी सीमा के जोड़ी जा सकती हैं ताकि पाठक उर्दू, अरबी, अंग्रेज़ी और हिंदी में आसानी से पढ़ और डाउनलोड कर सकें।",
+        aboutPoints: "• असीमित किताबें और अध्याय जोड़ने की सुविधा\n• हर किताब का अपना फ्रंट पेज, रीडर और डाउनलोड\n• उर्दू, अरबी, अंग्रेज़ी और हिंदी के लिए खास फ़ॉन्ट्स",
+        contactTitle: "संपर्क करें — Contact Us",
+        contactEmailLabel: "ईमेल / जीमेल (Gmail):",
+        contactPhoneLabel: "फ़ोन / व्हाट्सऐप नंबर:",
+        contactOrgLabel: "संस्था / लाइब्रेरी:",
+        contactOrgVal: "SR7 Islamic Library — असीमित डिजिटल आर्काइव"
       },
       ar: {
+        navHome: "الرئيسية",
+        navAllBooks: "جميع الكتب",
+        navAboutUs: "من نحن",
+        navContactUs: "تواصل معنا",
         heroMain: "الخزانة الرقمية للكتب الإسلامية",
         heroSub: "اقرأ وحمّل الكتب الإسلامية الموثوقة والسيرة النبوية ﷺ والتاريخ بأسلوب ميسّر.",
         featuredKicker: "الكتاب الإسلامي المختار",
@@ -994,7 +1107,17 @@
         copy: "📋 نسخ",
         save: "🔖 حفظ",
         saved: "✓ محفوظ",
-        share: "📤 مشاركة"
+        share: "📤 مشاركة",
+        aboutKicker: "مكتبة إسلامية غير محدودة",
+        aboutBadge: "غير محدود · Unlimited",
+        aboutTitle: "من نحن — SR7 Islamic Library",
+        aboutBody: "هذه المنصة ليست مقتصرة على كتاب واحد، بل هي أرشيف إسلامي رقمي غير محدود يتسع باستمرار للسيرة والحديث والفقه والتاريخ وشتى العلوم الشرعية ليتمكن القراء من المطالعة والحفظ والتحميل بالعربية والأردية والإنجليزية والهندية.",
+        aboutPoints: "• دعم غير محدود للكتب والفصول\n• غلاف أمامي مستقل وقراءة وتحميل لكل كتاب\n• خطوط مخصصة للعربية والأردية والإنجليزية والهندية",
+        contactTitle: "تواصل معنا — Contact Us",
+        contactEmailLabel: "البريد الإلكتروني / Gmail:",
+        contactPhoneLabel: "الهاتف / واتساب:",
+        contactOrgLabel: "المكتبة:",
+        contactOrgVal: "SR7 Islamic Library — أرشيف رقمي غير محدود"
       }
     };
 
@@ -1151,6 +1274,21 @@
       document.documentElement.dir = isRtl ? "rtl" : "ltr";
 
       const ui = UI_TEXT[lang] || UI_TEXT.ur;
+      document.getElementById("navHome").textContent = ui.navHome;
+      document.getElementById("navAllBooks").textContent = ui.navAllBooks;
+      document.getElementById("navAboutUs").textContent = ui.navAboutUs;
+      document.getElementById("navContactUs").textContent = ui.navContactUs;
+      document.getElementById("aboutModalKicker").textContent = ui.aboutKicker;
+      document.getElementById("aboutModalBadge").textContent = ui.aboutBadge;
+      document.getElementById("aboutModalTitle").textContent = ui.aboutTitle;
+      document.getElementById("aboutModalBody").textContent = ui.aboutBody;
+      document.getElementById("aboutModalPoints").textContent = ui.aboutPoints.replace(/\\n/g, "\n");
+      document.getElementById("contactModalKicker").textContent = ui.aboutKicker;
+      document.getElementById("contactModalTitle").textContent = ui.contactTitle;
+      document.getElementById("contactEmailLabel").textContent = ui.contactEmailLabel;
+      document.getElementById("contactPhoneLabel").textContent = ui.contactPhoneLabel;
+      document.getElementById("contactOrgLabel").textContent = ui.contactOrgLabel;
+      document.getElementById("contactOrgVal").textContent = ui.contactOrgVal;
       document.getElementById("heroMainTitle").textContent = ui.heroMain;
       document.getElementById("heroSubLocal").textContent = ui.heroSub;
       document.getElementById("featuredKicker").textContent = ui.featuredKicker;
@@ -1194,7 +1332,12 @@
           const idx = books.indexOf(b);
           const tile = document.createElement("div");
           tile.className = "shelf-tile" + (idx === bookIdx ? " active" : "");
+          const cov = b.coverImage || "assets/seerat-cover.jpg";
           tile.innerHTML = `
+            <div class="shelf-cover">
+              <span>${pick(b.title, lang)}</span>
+              <img src="${cov}" alt="${pick(b.title, lang)}" onerror="this.style.display='none'" />
+            </div>
             <span class="cat-tag">${pick(b.category, lang) || "Library"}</span>
             <h4>${pick(b.title, lang)}</h4>
             <div class="meta-line">${(b.chapters || []).length} Chapters</div>
@@ -1321,8 +1464,11 @@
       setTimeout(() => document.getElementById("searchInput").focus(), 250);
     };
     document.getElementById("browseTopBtn").onclick = () => { render(); document.getElementById("allBooksModal").classList.add("open"); };
+    document.getElementById("navAllBooks").onclick = (e) => { e.preventDefault(); render(); document.getElementById("allBooksModal").classList.add("open"); };
     document.getElementById("browseBooksBtn").onclick = () => { render(); document.getElementById("allBooksModal").classList.add("open"); };
-    document.getElementById("aboutLibraryBtn").onclick = () => document.getElementById("featured").scrollIntoView({ behavior: "smooth" });
+    document.getElementById("navAboutUs").onclick = (e) => { e.preventDefault(); render(); document.getElementById("aboutModal").classList.add("open"); };
+    document.getElementById("navContactUs").onclick = (e) => { e.preventDefault(); render(); document.getElementById("contactModal").classList.add("open"); };
+    document.getElementById("aboutLibraryBtn").onclick = () => { render(); document.getElementById("aboutModal").classList.add("open"); };
 
     document.getElementById("coverClickArea").onclick = openActionModal;
     document.getElementById("readBookBtn").onclick = openReaderModal;
