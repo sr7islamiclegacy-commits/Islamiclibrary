@@ -3,25 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Islamic Library</title>
+  <title>Islamic Library — SR7 Library Official</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --emerald: #0f3d2e;
-      --emerald-dark: #08261c;
-      --ivory: #f6f4ec;
+      --emerald-dark: #072219;
+      --ivory: #f8f6f0;
       --gold: #c5a059;
       --gold-light: #e4c98d;
       --text-main: #1b2420;
       --text-muted: #5c6862;
       --border: #ddd5c4;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
       background: var(--ivory);
       color: var(--text-main);
@@ -30,19 +28,19 @@
       overflow-x: hidden;
     }
 
-    /* Header: Islamic Library on LEFT, Navigation & Controls on RIGHT */
+    /* Top Header: Islamic Library + Chand Tara + Book Logo on LEFT, Navigation on RIGHT */
     .topbar {
       background: var(--emerald);
       color: #fff;
-      padding: 12px 18px;
+      padding: 11px 18px;
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 50;
       border-bottom: 1.5px solid rgba(197, 160, 89, 0.55);
+      box-shadow: 0 4px 18px rgba(7, 34, 25, 0.22);
     }
-
     .topbar-inner {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -50,121 +48,129 @@
       justify-content: space-between;
       gap: 12px;
     }
-
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       color: #fff;
       text-decoration: none;
     }
-
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
+    .brand-logo-wrap {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
       border: 1.5px solid var(--gold);
+      background: linear-gradient(145deg, var(--emerald-dark), #14533f);
       display: grid;
       place-items: center;
-      background: var(--emerald-dark);
-      color: var(--gold-light);
       flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
     }
-
-    .brand-name {
-      font-weight: 700;
-      font-size: 16px;
+    .brand-title {
+      font-weight: 800;
+      font-size: 15px;
       letter-spacing: 0.3px;
+      line-height: 1.15;
     }
-
+    .brand-sub {
+      font-size: 10.5px;
+      color: var(--gold-light);
+      letter-spacing: 0.4px;
+    }
     .nav-right {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      font-size: 13px;
+      font-size: 12.5px;
     }
-
     .nav-right a, .nav-right button, .nav-right select {
-      color: #f4f1e8;
+      color: #f6f4ec;
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(197, 160, 89, 0.35);
-      border-radius: 7px;
-      padding: 5px 11px;
+      border: 1px solid rgba(197, 160, 89, 0.38);
+      border-radius: 8px;
+      padding: 6px 11px;
       text-decoration: none;
       font-family: inherit;
       font-size: 12px;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      transition: all 0.16s ease;
     }
-
     .nav-right a:hover, .nav-right button:hover {
       background: rgba(197, 160, 89, 0.22);
       border-color: var(--gold-light);
+      transform: translateY(-1px);
     }
-
     .nav-right select {
       background: var(--emerald-dark);
     }
 
-    /* Hero with clean, normal-weight SR7 branding watermark */
+    /* Hero with tasteful SR7 Library Official branding */
     .hero {
       position: relative;
-      background: linear-gradient(180deg, #134a38 0%, #0d3a2c 60%, #09291f 100%);
+      background: radial-gradient(circle at 50% 20%, #195b45 0%, #0d3a2c 55%, #072219 100%);
       color: #fff;
-      padding: 46px 18px 50px;
+      padding: 46px 18px 52px;
       text-align: center;
       overflow: hidden;
-      border-bottom: 2.5px solid var(--gold);
+      border-bottom: 3px solid var(--gold);
     }
-
     .sr7-watermark {
       position: absolute;
       left: 50%;
-      top: 50%;
+      top: 52%;
       transform: translate(-50%, -50%);
       font-family: "Poppins", sans-serif;
-      font-weight: 600;
-      font-size: clamp(54px, 11vw, 96px);
-      letter-spacing: 6px;
-      color: rgba(228, 201, 141, 0.16);
+      font-weight: 700;
+      font-size: clamp(46px, 9vw, 84px);
+      letter-spacing: 5px;
+      color: rgba(228, 201, 141, 0.14);
       pointer-events: none;
       user-select: none;
+      white-space: nowrap;
       z-index: 0;
     }
-
     .hero-inner {
       position: relative;
       z-index: 1;
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
     }
-
+    .hero-badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(228, 201, 141, 0.55);
+      background: rgba(7, 34, 25, 0.55);
+      color: var(--gold-light);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
     .hero h1 {
       font-family: "Noto Nastaliq Urdu", serif;
       direction: rtl;
       font-size: clamp(28px, 5vw, 42px);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-
     .hero p {
-      font-size: 14px;
-      color: #e2e8e4;
+      font-size: 13.5px;
+      color: #e4eae6;
       margin-bottom: 18px;
     }
-
     .search-box {
-      max-width: 540px;
+      max-width: 560px;
       margin: 0 auto;
       background: #fff;
       border-radius: 999px;
-      padding: 6px 14px;
+      padding: 6px 15px;
       display: flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
     }
-
     .search-box input {
       flex: 1;
       border: none;
@@ -175,58 +181,54 @@
       padding: 4px;
     }
 
-    /* Clean Front Page Showcase */
+    /* Main Container */
     .main-wrap {
-      max-width: 1000px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 40px 18px 64px;
+      padding: 38px 18px 64px;
     }
 
+    /* Front Page Card */
     .front-page-section {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
     }
-
     .front-cover-btn {
       border: 4px solid var(--emerald);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 6px;
-      background: var(--emerald);
+      background: linear-gradient(160deg, var(--emerald), var(--emerald-dark));
       cursor: pointer;
       max-width: 300px;
       width: 100%;
-      box-shadow: 0 18px 34px rgba(15, 61, 46, 0.22);
-      transition: transform 0.18s ease;
+      box-shadow: 0 20px 38px rgba(15, 61, 46, 0.24);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-
     .front-cover-btn:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
+      box-shadow: 0 26px 44px rgba(15, 61, 46, 0.3);
     }
-
     .front-cover-btn img {
       display: block;
       width: 100%;
       height: auto;
-      border-radius: 13px;
+      border-radius: 15px;
     }
-
     .book-caption {
       margin-top: 14px;
       font-family: "Noto Nastaliq Urdu", serif;
       direction: rtl;
-      font-size: 24px;
+      font-size: 25px;
       font-weight: 700;
       color: var(--emerald);
     }
-
     .book-hint {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-top: 3px;
     }
-
     .book-actions {
       margin-top: 18px;
       display: flex;
@@ -234,25 +236,24 @@
       justify-content: center;
       gap: 12px;
     }
-
     .btn-primary {
       background: var(--emerald);
       color: #fff;
       border: 1px solid var(--emerald);
-      border-radius: 9px;
-      padding: 10px 22px;
-      font-size: 14px;
+      border-radius: 10px;
+      padding: 10px 24px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
+      box-shadow: 0 6px 16px rgba(15, 61, 46, 0.18);
     }
-
     .btn-secondary {
       background: #fff;
       color: var(--emerald);
       border: 1.5px solid var(--gold);
-      border-radius: 9px;
-      padding: 10px 22px;
-      font-size: 14px;
+      border-radius: 10px;
+      padding: 10px 24px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -262,17 +263,14 @@
       display: none;
       margin-top: 16px;
       background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
       padding: 16px;
-      max-width: 460px;
+      max-width: 480px;
       width: 100%;
+      box-shadow: 0 10px 24px rgba(15, 61, 46, 0.08);
     }
-
-    .choice-panel.open {
-      display: block;
-    }
-
+    .choice-panel.open { display: block; }
     .choice-row {
       display: flex;
       flex-wrap: wrap;
@@ -284,142 +282,171 @@
     /* All Kitab Shelf */
     .all-books-panel {
       display: none;
-      margin-top: 32px;
+      margin-top: 30px;
       background: #fff;
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 20px;
       width: 100%;
       text-align: left;
+      box-shadow: 0 10px 26px rgba(15, 61, 46, 0.08);
     }
-
-    .all-books-panel.open {
-      display: block;
-    }
-
+    .all-books-panel.open { display: block; }
     .books-shelf {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 14px;
       margin-top: 12px;
     }
-
     .book-shelf-card {
-      background: var(--ivory);
+      background: linear-gradient(180deg, #fcfbf7, #f3efe4);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: 13px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
-    /* 24 Chapters / Faslen Panel (shown when user clicks Read) */
+    /* Attractive 24 Faslen Reader Studio */
     .faslen-panel {
       display: none;
       margin-top: 32px;
       background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
+      border: 1.5px solid rgba(197, 160, 89, 0.65);
+      border-radius: 18px;
+      overflow: hidden;
       width: 100%;
+      box-shadow: 0 18px 38px rgba(15, 61, 46, 0.12);
     }
-
-    .faslen-panel.open {
-      display: block;
+    .faslen-panel.open { display: block; }
+    .faslen-topbar {
+      background: linear-gradient(90deg, var(--emerald-dark), var(--emerald));
+      color: #fff;
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid var(--gold);
     }
-
-    .faslen-header {
+    .faslen-body-grid {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      min-height: 440px;
+    }
+    @media (max-width: 840px) {
+      .faslen-body-grid { grid-template-columns: 1fr; }
+    }
+    .faslen-sidebar {
+      background: #f5f2e8;
+      border-right: 1px solid var(--border);
+      padding: 14px;
+      max-height: 540px;
+      overflow-y: auto;
+    }
+    .faslen-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 840px) {
+      .faslen-sidebar { border-right: none; border-bottom: 1px solid var(--border); max-height: 240px; }
+      .faslen-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+    }
+    .fasl-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      text-align: center;
+      cursor: pointer;
+      font-family: "Noto Nastaliq Urdu", serif;
+      direction: rtl;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: all 0.14s ease;
+    }
+    .fasl-btn:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+    .fasl-btn.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(15, 61, 46, 0.22);
+    }
+    .reader-stage {
+      padding: 24px 26px;
+      background: radial-gradient(circle at top right, rgba(197, 160, 89, 0.08), transparent 45%), #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .reader-chip {
+      display: inline-block;
+      background: #eef5f1;
+      color: var(--emerald);
+      border: 1px solid rgba(15, 61, 46, 0.2);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .reader-text {
+      margin-top: 14px;
+      font-family: "Noto Nastaliq Urdu", serif;
+      direction: rtl;
+      font-size: 20px;
+      line-height: 2.15;
+      color: var(--text-main);
+      white-space: pre-line;
+      background: #fcfbf7;
+      border: 1px solid #ece5d5;
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .reader-nav-footer {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .faslen-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-      gap: 10px;
-    }
-
-    .fasl-btn {
-      background: var(--ivory);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 10px 12px;
-      text-align: center;
-      cursor: pointer;
-      font-family: "Noto Nastaliq Urdu", serif;
-      direction: rtl;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    .fasl-btn.active {
-      background: #e9f2ed;
-      border-color: var(--emerald);
-      color: var(--emerald);
-    }
-
-    .reader-box {
-      margin-top: 20px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
-      padding-top: 18px;
-    }
-
-    .reader-text {
-      margin-top: 10px;
-      font-family: "Noto Nastaliq Urdu", serif;
-      direction: rtl;
-      font-size: 19px;
-      line-height: 2.05;
-      white-space: pre-line;
     }
 
     /* Modal */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(0, 0, 0, 0.58);
       display: none;
       place-items: center;
       padding: 14px;
       z-index: 100;
     }
-
-    .modal-bg.open {
-      display: grid;
-    }
-
+    .modal-bg.open { display: grid; }
     .modal-card {
       background: #fff;
-      border-radius: 14px;
+      border-radius: 16px;
       max-width: 420px;
       width: 100%;
-      padding: 22px;
+      padding: 24px;
       text-align: center;
       border: 2px solid var(--gold);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.28);
     }
-
-    .modal-card h3 {
-      color: var(--emerald);
-      margin-bottom: 6px;
-    }
-
-    .modal-card p {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
     .modal-actions {
       display: flex;
       flex-direction: column;
       gap: 10px;
+      margin-top: 14px;
     }
 
     .info-section {
@@ -428,21 +455,19 @@
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
     }
-
     .info-card {
       background: #fff;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 18px;
     }
-
     footer {
-      background: #ece7dc;
-      color: #4f5954;
+      background: var(--emerald-dark);
+      color: #e4e9e6;
       text-align: center;
       padding: 16px;
       font-size: 12px;
-      border-top: 1px solid var(--border);
+      border-top: 2px solid var(--gold);
     }
   </style>
 </head>
@@ -450,12 +475,19 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#top">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M21 14.5A8.5 8.5 0 0 1 9.5 3a8.5 8.5 0 1 0 11.5 11.5z"/>
+        <div class="brand-logo-wrap" aria-hidden="true">
+          <!-- Chand Tara + Open Book Emblem -->
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <path d="M13.5 5.5A7.5 7.5 0 1 0 21 15.8 6.3 6.3 0 1 1 13.5 5.5Z" fill="#e4c98d"/>
+            <path d="M22.2 6.2l.8 2 2.1.2-1.6 1.4.5 2-1.8-1.1-1.8 1.1.5-2-1.6-1.4 2.1-.2.8-2Z" fill="#e4c98d"/>
+            <path d="M6.5 25.5c3.5-1.4 6.8-1.4 9.5 0 2.7-1.4 6-1.4 9.5 0v-7.2c-3.5-1.4-6.8-1.4-9.5 0-2.7-1.4-6-1.4-9.5 0v7.2Z" stroke="#fff" stroke-width="1.6" fill="rgba(255,255,255,0.12)"/>
+            <line x1="16" y1="18.3" x2="16" y2="25.5" stroke="#e4c98d" stroke-width="1.5"/>
           </svg>
         </div>
-        <span class="brand-name">Islamic Library</span>
+        <div>
+          <div class="brand-title">Islamic Library</div>
+          <div class="brand-sub">SR7 Library Official</div>
+        </div>
       </a>
 
       <nav class="nav-right" aria-label="Primary Navigation">
@@ -474,8 +506,9 @@
   </header>
 
   <section class="hero" id="top">
-    <div class="sr7-watermark">SR7</div>
+    <div class="sr7-watermark">SR7 LIBRARY OFFICIAL</div>
     <div class="hero-inner">
+      <div class="hero-badge">✦ SR7 Library Official • Digital Archive ✦</div>
       <h1>اسلامی کتابوں کا ڈیجیٹل خزانہ</h1>
       <p>Islamic Library — Front page se Read ya Download chunein</p>
       <div class="search-box">
@@ -515,7 +548,7 @@
           <div class="book-shelf-card">
             <div>
               <div style="font-family:'Noto Nastaliq Urdu',serif; direction:rtl; font-size:18px; font-weight:700; color:var(--emerald);">سیرت سید البشر ﷺ</div>
-              <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">24 Faslen • Ready to Read &amp; Download</div>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">24 Faslen • SR7 Library Official</div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button class="btn-primary" id="shelfReadBtn" type="button" style="padding:7px 14px; font-size:12px;">Read</button>
@@ -526,17 +559,38 @@
       </section>
 
       <section class="faslen-panel" id="faslenPanel">
-        <div class="faslen-header">
-          <h2 style="color:var(--emerald); font-size:18px;">24 Faslen (Chapters)</h2>
-          <select id="faslJumpSelect" aria-label="Select Fasl" style="padding:6px 10px; border-radius:7px; border:1px solid var(--border);"></select>
+        <div class="faslen-topbar">
+          <div>
+            <div style="font-size:11px; color:var(--gold-light); font-weight:600;">SR7 LIBRARY OFFICIAL • READER</div>
+            <h2 style="font-size:18px; font-weight:700;">سیرت سید البشر ﷺ — 24 Faslen</h2>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <select id="faslJumpSelect" aria-label="Select Fasl" style="padding:6px 10px; border-radius:8px; border:1px solid var(--gold); background:#072219; color:#fff; font-size:12px;"></select>
+            <button class="btn-secondary" id="downloadCurrentFaslBtn" type="button" style="padding:6px 12px; font-size:12px;">Download Fasl</button>
+          </div>
         </div>
 
-        <div class="faslen-grid" id="faslenGrid"></div>
+        <div class="faslen-body-grid">
+          <aside class="faslen-sidebar">
+            <div style="font-size:12px; font-weight:700; color:var(--emerald); margin-bottom:8px;">Fehrist (1 – 24)</div>
+            <div class="faslen-grid" id="faslenGrid"></div>
+          </aside>
 
-        <div class="reader-box" id="readerBox">
-          <div id="readerMeta" style="font-size:12px; font-weight:700; color:var(--gold);">Fasl 1 / 24</div>
-          <h3 id="readerTitle" style="color:var(--emerald); margin-top:2px;">فصل 1</h3>
-          <div class="reader-text" id="readerBody"></div>
+          <div class="reader-stage">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="reader-chip" id="readerMeta">Fasl 1 / 24</span>
+                <span style="font-size:12px; color:var(--text-muted);">Islamic Library Reader</span>
+              </div>
+              <h3 id="readerTitle" style="color:var(--emerald); margin-top:10px; font-size:22px;">فصل 1</h3>
+              <div class="reader-text" id="readerBody"></div>
+            </div>
+
+            <div class="reader-nav-footer">
+              <button class="btn-secondary" id="prevFaslBtn" type="button" style="padding:8px 16px; font-size:12.5px;">← Pichli Fasl</button>
+              <button class="btn-primary" id="nextFaslBtn" type="button" style="padding:8px 16px; font-size:12.5px;">Agli Fasl →</button>
+            </div>
+          </div>
         </div>
       </section>
     </section>
@@ -544,19 +598,19 @@
     <section class="info-section">
       <div class="info-card" id="about">
         <h3 style="color:var(--emerald); margin-bottom:6px;">About Us</h3>
-        <p style="font-size:13px; color:var(--text-muted);">Islamic Library — Authentic Islamic archive with 24-fasl reader and download options.</p>
+        <p style="font-size:13px; color:var(--text-muted);">Islamic Library (SR7 Library Official) — Authentic Islamic archive with 24-fasl reader and download options.</p>
       </div>
       <div class="info-card" id="contact">
         <h3 style="color:var(--emerald); margin-bottom:6px;">Contact Us</h3>
-        <p style="font-size:13px; color:var(--text-muted);">Islamic Library Official Archive.</p>
+        <p style="font-size:13px; color:var(--text-muted);">Islamic Library — SR7 Library Official Archive.</p>
       </div>
     </section>
   </main>
 
   <div class="modal-bg" id="coverModal" role="dialog" aria-modal="true">
     <div class="modal-card">
-      <h3>سیرت سید البشر ﷺ</h3>
-      <p>Kya aap padhna chahte hain ya download?</p>
+      <h3 style="color:var(--emerald);">سیرت سید البشر ﷺ</h3>
+      <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">Kya aap padhna chahte hain ya download?</p>
       <div class="modal-actions">
         <button class="btn-primary" id="modalReadBtn" type="button">Read (24 Faslen)</button>
         <button class="btn-secondary" id="modalDownloadBtn" type="button">Download</button>
@@ -566,11 +620,11 @@
   </div>
 
   <footer>
-    Islamic Library
+    Islamic Library — SR7 Library Official
   </footer>
 
   <script>
-    const ARCHIVE_KEY = "islamic_library_faslen_v1";
+    const ARCHIVE_KEY = "islamic_library_faslen_v2";
 
     const faslenData = Array.from({ length: 24 }, (_, idx) => {
       const num = idx + 1;
@@ -591,12 +645,7 @@
       };
     });
 
-    const state = {
-      lang: "ur",
-      activeFasl: 0,
-      filter: ""
-    };
-
+    const state = { lang: "ur", activeFasl: 0, filter: "" };
     const modal = document.getElementById("coverModal");
     const allKitabPanel = document.getElementById("allKitabPanel");
     const faslenPanel = document.getElementById("faslenPanel");
@@ -645,7 +694,8 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = `fasl-btn ${idx === state.activeFasl ? "active" : ""}`;
-        btn.textContent = label;
+        btn.textContent = `فصل ${f.number}`;
+        btn.title = label;
         btn.onclick = () => {
           state.activeFasl = idx;
           renderFaslList();
@@ -653,7 +703,6 @@
         };
         faslenGrid.appendChild(btn);
       });
-
       faslJumpSelect.value = String(state.activeFasl);
     }
 
@@ -693,17 +742,26 @@
     document.getElementById("readBookBtn").addEventListener("click", openReadPanel);
     document.getElementById("downloadBookBtn").addEventListener("click", openDownloadPanel);
 
+    document.getElementById("prevFaslBtn").addEventListener("click", () => {
+      state.activeFasl = (state.activeFasl - 1 + faslenData.length) % faslenData.length;
+      renderFaslList();
+      renderReader();
+    });
+    document.getElementById("nextFaslBtn").addEventListener("click", () => {
+      state.activeFasl = (state.activeFasl + 1) % faslenData.length;
+      renderFaslList();
+      renderReader();
+    });
+
     document.getElementById("langSelect").addEventListener("change", e => {
       state.lang = e.target.value;
       renderFaslList();
       renderReader();
     });
-
     document.getElementById("faslSearch").addEventListener("input", e => {
       state.filter = e.target.value;
       renderFaslList();
     });
-
     faslJumpSelect.addEventListener("change", e => {
       state.activeFasl = Number(e.target.value) || 0;
       faslenPanel.classList.add("open");
@@ -711,16 +769,18 @@
       renderReader();
     });
 
+    function downloadCurrentFasl() {
+      const f = faslenData[state.activeFasl] || faslenData[0];
+      const text = `${f.title[state.lang] || f.title.ur}\n\n${f.body[state.lang] || f.body.ur}`;
+      triggerDownload(`Seerat_Fasl_${f.number}.txt`, text);
+    }
+
     document.getElementById("downloadFullBtn").addEventListener("click", () => {
       const text = faslenData.map(f => `${f.title[state.lang] || f.title.ur}\n${f.body[state.lang] || f.body.ur}`).join("\n\n");
       triggerDownload("Seerat_Syed_ul_Bashar_Full.txt", text);
     });
-
-    document.getElementById("downloadSelectedFaslBtn").addEventListener("click", () => {
-      const f = faslenData[state.activeFasl] || faslenData[0];
-      const text = `${f.title[state.lang] || f.title.ur}\n\n${f.body[state.lang] || f.body.ur}`;
-      triggerDownload(`Seerat_Fasl_${f.number}.txt`, text);
-    });
+    document.getElementById("downloadSelectedFaslBtn").addEventListener("click", downloadCurrentFasl);
+    document.getElementById("downloadCurrentFaslBtn").addEventListener("click", downloadCurrentFasl);
 
     renderFaslList();
     renderReader();
