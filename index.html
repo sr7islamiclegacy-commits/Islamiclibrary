@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SR7 Islamic Library — Official Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@700;800;900&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --emerald-deep: #06291e;
@@ -28,6 +31,25 @@
       color: var(--ink);
       line-height: 1.75;
       overflow-x: hidden;
+    }
+
+
+    /* ===== LANGUAGE-SPECIFIC PREMIUM FONTS ===== */
+    html[lang="ar"] body, html[lang="ar"] .reading-text, html[lang="ar"] .hero-urdu-title, html[lang="ar"] .featured-title, html[lang="ar"] .fasl-item {
+      font-family: "Amiri", "Traditional Arabic", serif;
+      line-height: 2.05;
+    }
+    html[lang="ur"] body, html[lang="ur"] .reading-text, html[lang="ur"] .hero-urdu-title, html[lang="ur"] .featured-title, html[lang="ur"] .fasl-item {
+      font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+      line-height: 2.2;
+    }
+    html[lang="en"] body, html[lang="en"] .reading-text, html[lang="en"] .hero-urdu-title, html[lang="en"] .featured-title, html[lang="en"] .fasl-item {
+      font-family: "Poppins", system-ui, -apple-system, sans-serif;
+      line-height: 1.8;
+    }
+    html[lang="hi"] body, html[lang="hi"] .reading-text, html[lang="hi"] .hero-urdu-title, html[lang="hi"] .featured-title, html[lang="hi"] .fasl-item {
+      font-family: "Noto Sans Devanagari", system-ui, sans-serif;
+      line-height: 1.9;
     }
 
     /* ===== TOP NAVBAR (EXACT LIKE REFERENCE IMAGE) ===== */
@@ -155,34 +177,14 @@
     .hero {
       position: relative;
       background:
-        radial-gradient(circle at 50% 42%, rgba(26, 114, 83, 0.55), transparent 58%),
+        radial-gradient(ellipse at 50% 45%, rgba(20, 99, 76, 0.45), transparent 68%),
         linear-gradient(180deg, #0b3c2c 0%, #06291e 100%);
       color: #fff;
-      padding: 58px 20px 64px;
+      padding: 62px 20px 68px;
       text-align: center;
       overflow: hidden;
       border-bottom: 3px solid var(--gold);
     }
-    /* Faint Islamic radial mandala motifs on sides */
-    .hero::before, .hero::after {
-      content: "";
-      position: absolute;
-      width: 420px;
-      height: 420px;
-      border-radius: 50%;
-      border: 1.5px dashed rgba(201, 164, 92, 0.22);
-      box-shadow:
-        inset 0 0 0 28px rgba(201, 164, 92, 0.04),
-        inset 0 0 0 60px transparent,
-        inset 0 0 0 61px rgba(201, 164, 92, 0.15),
-        inset 0 0 0 110px transparent,
-        inset 0 0 0 111px rgba(201, 164, 92, 0.12);
-      pointer-events: none;
-      top: 50%;
-      transform: translateY(-50%);
-    }
-    .hero::before { left: -170px; }
-    .hero::after { right: -170px; }
 
     /* Big translucent SR7 Watermark behind hero text */
     .hero-sr7-watermark {
@@ -196,13 +198,16 @@
       z-index: 0;
     }
     .hero-sr7-watermark span {
-      font-size: clamp(9rem, 24vw, 19rem);
+      font-family: "Cinzel", Georgia, "Times New Roman", serif;
+      font-size: clamp(11.5rem, 30vw, 24rem);
       font-weight: 900;
-      letter-spacing: 0.1em;
-      background: linear-gradient(180deg, rgba(201, 164, 92, 0.28) 0%, rgba(201, 164, 92, 0.06) 100%);
+      letter-spacing: 0.14em;
+      background: linear-gradient(180deg, rgba(231, 207, 160, 0.34) 0%, rgba(201, 164, 92, 0.07) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      line-height: 1;
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.22));
+      line-height: 0.92;
+      transform: translateY(-4px);
     }
 
     .hero-content {
@@ -736,16 +741,7 @@
         </div>
       </div>
     </section>
-
-    <!-- UNLIMITED BOOKS SHELF -->
-    <section class="shelf-wrap" id="shelf">
-      <div class="shelf-head">
-        <h3 style="margin:0; color:var(--emerald-deep);" id="shelfHeading">Library Collection</h3>
-        <span class="cat-tag" id="statsBadge">Loading...</span>
-      </div>
-      <div class="shelf-grid" id="booksGrid"></div>
-    </section>
-  </main>
+</main>
 
   <footer id="footer">
     <strong>SR7 Islamic Library</strong> — Official Digital Archive · Read, Copy, Save &amp; Download
@@ -903,6 +899,21 @@
       <div class="modal-foot">
         <button class="btn outline" data-close="chapterModal">Cancel</button>
         <button class="btn" id="saveChapterBtn">Save Chapter</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- ALL BOOKS MODAL -->
+  <div class="modal-bg" id="allBooksModal">
+    <div class="modal-box" style="max-width:740px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
+        <h3 style="margin:0; color:var(--emerald-deep);">All Books — SR7 Library</h3>
+        <span class="cat-tag" id="allBooksCountBadge"></span>
+      </div>
+      <div class="shelf-grid" id="allBooksModalGrid"></div>
+      <div class="modal-foot">
+        <button class="btn outline" data-close="allBooksModal">Close</button>
       </div>
     </div>
   </div>
@@ -1171,28 +1182,33 @@
           || (b.chapters || []).some(c => pick(c.title, lang).toLowerCase().includes(q));
       });
 
-      const grid = document.getElementById("booksGrid");
-      grid.innerHTML = "";
-      (filtered.length ? filtered : books).forEach(b => {
-        const idx = books.indexOf(b);
-        const tile = document.createElement("div");
-        tile.className = "shelf-tile" + (idx === bookIdx ? " active" : "");
-        tile.innerHTML = `
-          <span class="cat-tag">${pick(b.category, lang) || "Library"}</span>
-          <h4>${pick(b.title, lang)}</h4>
-          <div class="meta-line">${(b.chapters || []).length} Chapters</div>
-        `;
-        tile.onclick = () => {
-          bookIdx = idx;
-          chapterIdx = 0;
-          render();
-          openActionModal();
-        };
-        grid.appendChild(tile);
-      });
-
       const totalCh = books.reduce((s, b) => s + (b.chapters ? b.chapters.length : 0), 0);
-      document.getElementById("statsBadge").textContent = `${books.length} Books · ${totalCh} Chapters`;
+      const badge = document.getElementById("statsBadge");
+      if (badge) badge.textContent = `${books.length} Books · ${totalCh} Chapters`;
+      const modalBadge = document.getElementById("allBooksCountBadge");
+      if (modalBadge) modalBadge.textContent = `${books.length} Books · ${totalCh} Chapters`;
+      const modalGrid = document.getElementById("allBooksModalGrid");
+      if (modalGrid) {
+        modalGrid.innerHTML = "";
+        (filtered.length ? filtered : books).forEach(b => {
+          const idx = books.indexOf(b);
+          const tile = document.createElement("div");
+          tile.className = "shelf-tile" + (idx === bookIdx ? " active" : "");
+          tile.innerHTML = `
+            <span class="cat-tag">${pick(b.category, lang) || "Library"}</span>
+            <h4>${pick(b.title, lang)}</h4>
+            <div class="meta-line">${(b.chapters || []).length} Chapters</div>
+          `;
+          tile.onclick = () => {
+            bookIdx = idx;
+            chapterIdx = 0;
+            render();
+            document.getElementById("allBooksModal").classList.remove("open");
+            openActionModal();
+          };
+          modalGrid.appendChild(tile);
+        });
+      }
     }
 
     function openActionModal() {
@@ -1304,8 +1320,8 @@
       document.getElementById("searchInput").scrollIntoView({ behavior: "smooth", block: "center" });
       setTimeout(() => document.getElementById("searchInput").focus(), 250);
     };
-    document.getElementById("browseTopBtn").onclick = () => document.getElementById("shelf").scrollIntoView({ behavior: "smooth" });
-    document.getElementById("browseBooksBtn").onclick = () => document.getElementById("shelf").scrollIntoView({ behavior: "smooth" });
+    document.getElementById("browseTopBtn").onclick = () => { render(); document.getElementById("allBooksModal").classList.add("open"); };
+    document.getElementById("browseBooksBtn").onclick = () => { render(); document.getElementById("allBooksModal").classList.add("open"); };
     document.getElementById("aboutLibraryBtn").onclick = () => document.getElementById("featured").scrollIntoView({ behavior: "smooth" });
 
     document.getElementById("coverClickArea").onclick = openActionModal;
